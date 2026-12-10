@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Meu Bolso — Gastos & Caixinhas</title>
+  <link id="pwa-manifest" rel="manifest" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #263349;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --bradesco: #e11d48;
+      --itau: #f97316;
+      --nubank: #a855f7;
+      --c6: #06b6d4;
+      --boleto: #eab308;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 88px;
+      line-height: 1.45;
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .app-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-offline {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--accent-2);
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--accent);
+      color: #061322;
+    }
+
+    .month-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      background: var(--surface-2);
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .month-label {
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-transform: capitalize;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .mini-stat {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .mini-stat .label {
+      font-size: 0.7rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .mini-stat .val {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-top: 2px;
+      display: block;
+    }
+
+    .donut-layout {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    @media (max-width: 560px) {
+      .donut-layout {
+        grid-template-columns: 1fr;
+      }
+      .donut-wrap {
+        margin: 0 auto;
+      }
+    }
+
+    .donut-wrap {
+      position: relative;
+      width: 185px;
+      height: 185px;
+    }
+
+    .donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      text-align: center;
+      padding: 18px;
+    }
+
+    .donut-center small {
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+
+    .donut-center strong {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-item.checked {
+      border-color: rgba(56, 189, 248, 0.55);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .check-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .check-left input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .bank-name {
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: block;
+    }
+
+    .bank-due {
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .bank-sum {
+      font-size: 0.85rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .forecast-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 520px) {
+      .forecast-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .forecast-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: left;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .forecast-pill.selected-month {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .forecast-pill .m-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: capitalize;
+      display: block;
+    }
+
+    .forecast-pill .m-val {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-top: 2px;
+      display: block;
+    }
+
+    .forecast-pill .m-sub {
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-top: 2px;
+      display: block;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .field input,
+    .field select {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--accent);
+    }
+
+    .calc-preview {
+      margin-top: 10px;
+      background: rgba(56, 189, 248, 0.09);
+      border: 1px dashed rgba(56, 189, 248, 0.45);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      color: #e2e8f0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      margin-top: 12px;
+      width: 100%;
+      background: var(--accent);
+      color: #051220;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .extract-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tx-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+    }
+
+    .tx-main {
+      min-width: 0;
+    }
+
+    .tx-title {
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: block;
+    }
+
+    .tx-meta {
+      font-size: 0.72rem;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .tx-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .tx-amount {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #fca5a5;
+    }
+
+    .btn-del {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .bucket-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 540px) {
+      .bucket-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .bucket-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bucket-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .bucket-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .bucket-tag {
+      font-size: 0.68rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .bucket-bal {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--accent-2);
+    }
+
+    .bucket-sub {
+      font-size: 0.73rem;
+      color: var(--muted);
+    }
+
+    .progress-track {
+      height: 7px;
+      background: #0f172a;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: 999px;
+    }
+
+    .bucket-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .btn-deposit {
+      flex: 1;
+      background: var(--accent-2);
+      color: #052010;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-edit-sm {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 8px 12px env(safe-area-inset-bottom, 8px);
+      gap: 8px;
+    }
+
+    .nav-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .nav-tab.active {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+      padding: 18px 10px;
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <h1 class="app-title">Meu Bolso</h1>
+      <span class="badge-offline">Salvo no aparelho</span>
+    </div>
+    <div class="header-actions">
+      <button class="btn-ghost" id="btn-export" type="button">Backup</button>
+      <button class="btn-ghost" id="btn-import" type="button">Restaurar</button>
+      <input type="file" id="import-file" accept=".json" style="display:none" />
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ABA 1: GASTOS (PADRÃO AO ABRIR) -->
+    <section id="tab-gastos" class="tab-panel">
+      <div class="card">
+        <div class="card-title">
+          <span>Visão de Gastos</span>
+          <span id="view-badge" style="font-size:0.74rem;color:var(--accent);">Geral</span>
+        </div>
+
+        <div class="segmented" role="tablist">
+          <button id="mode-geral" class="seg-btn active" type="button">Geral (Todas)</button>
+          <button id="mode-mensal" class="seg-btn" type="button">Por Mês</button>
+        </div>
+
+        <div id="month-selector" class="month-bar" style="display:none;">
+          <button class="btn-ghost" id="prev-month" type="button">◀</button>
+          <span class="month-label" id="current-month-label"></span>
+          <button class="btn-ghost" id="next-month" type="button">▶</button>
+        </div>
+
+        <div class="summary-grid">
+          <div class="mini-stat">
+            <span class="label">Total compras</span>
+            <span class="val" id="stat-total-compras">R$ 0,00</span>
+          </div>
+          <div class="mini-stat">
+            <span class="label">À vista</span>
+            <span class="val" id="stat-avista">R$ 0,00</span>
+          </div>
+          <div class="mini-stat">
+            <span class="label">Em parcelas</span>
+            <span class="val" id="stat-parcelado">R$ 0,00</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Gráfico de Rosca por Emissor</span>
+          <span style="font-size:0.72rem;color:var(--muted);">Clique no checklist</span>
+        </div>
+        <div class="donut-layout">
+          <div class="donut-wrap">
+            <canvas id="donutChart"></canvas>
+            <div class="donut-center">
+              <small id="donut-sub">Total filtrado</small>
+              <strong id="donut-total">R$ 0,00</strong>
+            </div>
+          </div>
+          <div class="checklist" id="bank-checklist"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Rastreabilidade de Parcelas (Próximos 6 Meses)</span>
+          <span id="forecast-hint" style="font-size:0.72rem;color:var(--muted);">Toque no mês</span>
+        </div>
+        <div class="forecast-strip" id="six-month-forecast"></div>
+        <div id="forecast-detail" class="calc-preview" style="margin-top:10px;display:none;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Registrar Saída</span></div>
+        <form id="expense-form">
+          <div class="form-grid">
+            <div class="field">
+              <label for="exp-desc">Descrição</label>
+              <input id="exp-desc" type="text" placeholder="Ex.: Uber, Mercado, Tênis" required />
+            </div>
+            <div class="field">
+              <label for="exp-bank">Banco / Meio</label>
+              <select id="exp-bank">
+                <option value="Bradesco">Bradesco (Cartão Amazon — vence dia 18)</option>
+                <option value="Itau">Itaú (vence dia 15)</option>
+                <option value="Nubank">Nubank (vence dia 1.º)</option>
+                <option value="C6">C6 — Cartão Mãe (vence dia 15)</option>
+                <option value="Boleto">Boleto (vencimento livre)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="exp-amount">Valor Total (R$)</label>
+              <input id="exp-amount" type="number" step="0.01" min="0.01" placeholder="100,00" required />
+            </div>
+            <div class="field">
+              <label for="exp-installments">Quantidade de Parcelas</label>
+              <input id="exp-installments" type="number" min="1" max="60" value="1" required />
+            </div>
+            <div class="field">
+              <label for="exp-date">Data da Compra</label>
+              <input id="exp-date" type="date" required />
+            </div>
+            <div class="field" id="boleto-due-field" style="display:none;">
+              <label for="exp-due-date">Vencimento do Boleto</label>
+              <input id="exp-due-date" type="date" />
+            </div>
+          </div>
+
+          <div class="calc-preview" id="installment-preview"></div>
+          <button class="btn-primary" type="submit">Registrar Saída</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Extrato</span>
+          <span id="extract-count" style="font-size:0.75rem;color:var(--muted);">0 lançamentos</span>
+        </div>
+        <div class="extract-list" id="extract-list"></div>
+      </div>
+    </section>
+
+    <!-- ABA 2: INVESTIMENTOS (CAIXINHAS 100% CDI) -->
+    <section id="tab-investimentos" class="tab-panel" style="display:none;">
+      <div class="card">
+        <div class="card-title">
+          <span>Caixinhas 100% CDI</span>
+          <span style="font-size:0.74rem;color:var(--accent-2);">Liquidez diária</span>
+        </div>
+        <div class="summary-grid">
+          <div class="mini-stat">
+            <span class="label">Total acumulado</span>
+            <span class="val" id="inv-total-saldo" style="color:var(--accent-2);">R$ 0,00</span>
+          </div>
+          <div class="mini-stat">
+            <span class="label">Aporte mensal</span>
+            <span class="val" id="inv-aporte-mensal">R$ 0,00</span>
+          </div>
+          <div class="mini-stat">
+            <span class="label">CDI anual ref.</span>
+            <span class="val" id="inv-cdi-label">10,65% a.a.</span>
+          </div>
+        </div>
+        <div class="field" style="margin-top:10px;">
+          <label for="cdi-rate-input">Taxa CDI anual de referência (% a.a.)</label>
+          <input id="cdi-rate-input" type="number" step="0.05" min="1" max="30" value="10.65" />
+        </div>
+      </div>
+
+      <div class="bucket-grid" id="buckets-grid"></div>
+
+      <div class="card">
+        <div class="card-title"><span>Histórico de Aportes</span></div>
+        <div class="extract-list" id="deposits-history"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button id="nav-gastos" class="nav-tab active" type="button">Gastos</button>
+    <button id="nav-investimentos" class="nav-tab" type="button">Investimentos</button>
+  </nav>
+
+  <script>
+    // Registra manifest embutido para instalação PWA no Android
+    (function setupManifest() {
+      const svgIcon = encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+          <rect width="128" height="128" rx="28" fill="#0f172a"/>
+          <circle cx="64" cy="64" r="36" fill="none" stroke="#38bdf8" stroke-width="12"/>
+          <circle cx="64" cy="64" r="14" fill="#22c55e"/>
+        </svg>`
+      );
+      const manifest = {
+        name: "Meu Bolso — Gastos & Caixinhas",
+        short_name: "Meu Bolso",
+        start_url: ".",
+        display: "standalone",
+        background_color: "#0b1120",
+        theme_color: "#0f172a",
+        icons: [
+          {
+            src: `data:image/svg+xml,${svgIcon}`,
+            sizes: "128x128 512x512",
+            type: "image/svg+xml",
+            purpose: "any"
+          }
+        ]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+      document.getElementById("pwa-manifest").href = URL.createObjectURL(blob);
+    })();
+
+    const STORAGE_KEY = "meu_bolso_state_v2";
+
+    const BANKS = {
+      Bradesco: { label: "Bradesco (Cartão Amazon)", dueRule: "Vence dia 18", dueDay: 18, color: "#e11d48" },
+      Itau:     { label: "Itaú", dueRule: "Vence dia 15", dueDay: 15, color: "#f97316" },
+      Nubank:   { label: "Nubank", dueRule: "Vence dia 1.º", dueDay: 1, color: "#a855f7" },
+      C6:       { label: "C6 — Cartão Mãe", dueRule: "Vence dia 15", dueDay: 15, color: "#06b6d4" },
+      Boleto:   { label: "Boleto", dueRule: "Data livre", dueDay: null, color: "#eab308" }
+    };
+
+    function todayISO() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function addMonthsKey(ym, delta) {
+      const [y, m] = ym.split("-").map(Number);
+      const dt = new Date(y, m - 1 + delta, 1);
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}`;
+    }
+
+    function formatMonthPt(ym) {
+      const [y, m] = ym.split("-").map(Number);
+      const dt = new Date(y, m - 1, 1);
+      return dt.toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
+    }
+
+    function formatBRL(val) {
+      return Number(val || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function computeDueDate(bank, purchaseDateStr, installmentIndex, customBoletoDue) {
+      if (bank === "Boleto") {
+        if (installmentIndex === 0 && customBoletoDue) return customBoletoDue;
+        const base = customBoletoDue || purchaseDateStr;
+        const [y, m, d] = base.split("-").map(Number);
+        const dt = new Date(y, m - 1 + installmentIndex, d);
+        return dt.toISOString().slice(0, 10);
+      }
+      const dueDay = BANKS[bank].dueDay;
+      const [y, m, d] = purchaseDateStr.split("-").map(Number);
+      // Se compra após o dia de vencimento, 1.ª parcela cai no mês seguinte
+      const monthOffset = d > dueDay ? 1 : 0;
+      const target = new Date(y, m - 1 + monthOffset + installmentIndex, 1);
+      const lastDay = new Date(target.getFullYear(), target.getMonth() + 1, 0).getDate();
+      const clampedDay = Math.min(dueDay, lastDay);
+      return `${target.getFullYear()}-${String(target.getMonth() + 1).padStart(2, "0")}-${String(clampedDay).padStart(2, "0")}`;
+    }
+
+    function getDefaultState() {
+      const nowYM = todayISO().slice(0, 7);
+      return {
+        activeTab: "gastos",
+        viewMode: "geral",
+        selectedMonth: nowYM,
+        selectedForecastMonth: null,
+        selectedBanks: Object.keys(BANKS),
+        cdiRate: 10.65,
+        expenses: [
+          {
+            id: "ex-1",
+            desc: "Uber",
+            bank: "Nubank",
+            totalAmount: 30,
+            installments: 1,
+            purchaseDate: `${nowYM}-05`
+          },
+          {
+            id: "ex-2",
+            desc: "Mercado",
+            bank: "Bradesco",
+            totalAmount: 180,
+            installments: 6,
+            purchaseDate: `${nowYM}-08`
+          },
+          {
+            id: "ex-3",
+            desc: "Compra Casa",
+            bank: "C6",
+            totalAmount: 240,
+            installments: 3,
+            purchaseDate: `${nowYM}-10`
+          }
+        ],
+        buckets: [
+          { id: "aposentadoria", name: "Aposentadoria", horizon: "50–60 anos", balance: 0, monthlyPlan: 630, target: 150000 },
+          { id: "italia", name: "Viagem Itália", horizon: "18 meses", balance: 0, monthlyPlan: 800, target: 15000 },
+          { id: "carro", name: "Entrada Carro", horizon: "2–3 anos", balance: 0, monthlyPlan: 400, target: 20000 },
+          { id: "gato", name: "Reserva Gato", horizon: "Ciclo pet", balance: 0, monthlyPlan: 200, target: 4000 }
+        ],
+        deposits: []
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        return { ...getDefaultState(), ...parsed };
+      } catch {
+        return getDefaultState();
+      }
+    }
+
+    let state = loadState();
+    let donutChart = null;
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    // Expande despesas em parcelas individuais com data de vencimento e mês de competência (YYYY-MM)
+    function expandInstallments() {
+      const items = [];
+      for (const exp of state.expenses) {
+        const n = Math.max(1, parseInt(exp.installments, 10) || 1);
+        const perInstallment = Number(exp.totalAmount) / n;
+        for (let i = 0; i < n; i++) {
+          const dueDate = computeDueDate(exp.bank, exp.purchaseDate, i, exp.customDueDate);
+          items.push({
+            id: `${exp.id}-p${i + 1}`,
+            expenseId: exp.id,
+            desc: exp.desc,
+            bank: exp.bank,
+            totalAmount: Number(exp.totalAmount),
+            installments: n,
+            installmentNumber: i + 1,
+            amount: perInstallment,
+            purchaseDate: exp.purchaseDate,
+            dueDate,
+            monthKey: dueDate.slice(0, 7)
+          });
+        }
+      }
+      return items;
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      saveState();
+      document.getElementById("tab-gastos").style.display = tab === "gastos" ? "flex" : "none";
+      document.getElementById("tab-investimentos").style.display = tab === "investimentos" ? "flex" : "none";
+      document.getElementById("nav-gastos").classList.toggle("active", tab === "gastos");
+      document.getElementById("nav-investimentos").classList.toggle("active", tab === "investimentos");
+      if (tab === "gastos") renderGastos();
+      if (tab === "investimentos") renderInvestimentos();
+    }
+
+    function renderGastos() {
+      const isMensal = state.viewMode === "mensal";
+      document.getElementById("mode-geral").classList.toggle("active", !isMensal);
+      document.getElementById("mode-mensal").classList.toggle("active", isMensal);
+      document.getElementById("view-badge").textContent = isMensal ? `Mensal (${formatMonthPt(state.selectedMonth)})` : "Geral";
+      document.getElementById("month-selector").style.display = isMensal ? "flex" : "none";
+      document.getElementById("current-month-label").textContent = formatMonthPt(state.selectedMonth);
+
+      const allInstallments = expandInstallments();
+
+      // Filtra por período (geral ou mês selecionado)
+      const periodInstallments = allInstallments.filter((it) => {
+        if (isMensal) return it.monthKey === state.selectedMonth;
+        return true;
+      });
+
+      // Filtra pelos bancos/meios marcados no checklist
+      const filtered = periodInstallments.filter((it) => state.selectedBanks.includes(it.bank));
+
+      const totalCompras = filtered.reduce((acc, it) => acc + it.amount, 0);
+      const totalAvista = filtered.filter((it) => it.installments === 1).reduce((acc, it) => acc + it.amount, 0);
+      const totalParcelado = filtered.filter((it) => it.installments > 1).reduce((acc, it) => acc + it.amount, 0);
+
+      document.getElementById("stat-total-compras").textContent = formatBRL(totalCompras);
+      document.getElementById("stat-avista").textContent = formatBRL(totalAvista);
+      document.getElementById("stat-parcelado").textContent = formatBRL(totalParcelado);
+
+      // Totais por banco dentro do período atual (para exibir no checklist)
+      const sumsByBank = {};
+      for (const b of Object.keys(BANKS)) {
+        sumsByBank[b] = periodInstallments
+          .filter((it) => it.bank === b)
+          .reduce((acc, it) => acc + it.amount, 0);
+      }
+
+      const checklistEl = document.getElementById("bank-checklist");
+      checklistEl.innerHTML = "";
+      for (const [key, meta] of Object.entries(BANKS)) {
+        const checked = state.selectedBanks.includes(key);
+        const row = document.createElement("div");
+        row.className = `check-item ${checked ? "checked" : ""}`;
+        row.innerHTML = `
+          <div class="check-left">
+            <input type="checkbox" ${checked ? "checked" : ""} aria-label="${meta.label}" />
+            <span class="dot" style="background:${meta.color}"></span>
+            <div>
+              <span class="bank-name">${meta.label}</span>
+              <span class="bank-due">${meta.dueRule}</span>
+            </div>
+          </div>
+          <span class="bank-sum">${formatBRL(sumsByBank[key])}</span>
+        `;
+        row.addEventListener("click", (e) => {
+          if (e.target.tagName !== "INPUT") {
+            const cb = row.querySelector("input");
+            cb.checked = !cb.checked;
+          }
+          const isChecked = row.querySelector("input").checked;
+          if (isChecked) {
+            if (!state.selectedBanks.includes(key)) state.selectedBanks.push(key);
+          } else {
+            state.selectedBanks = state.selectedBanks.filter((x) => x !== key);
+          }
+          saveState();
+          renderGastos();
+        });
+        checklistEl.appendChild(row);
+      }
+
+      // Gráfico de Rosca
+      document.getElementById("donut-total").textContent = formatBRL(totalCompras);
+      document.getElementById("donut-sub").textContent = isMensal ? formatMonthPt(state.selectedMonth) : "Total filtrado";
+
+      const activeBanks = Object.keys(BANKS).filter((b) => state.selectedBanks.includes(b));
+      const chartLabels = activeBanks.map((b) => BANKS[b].label);
+      const chartData = activeBanks.map((b) => sumsByBank[b]);
+      const chartColors = activeBanks.map((b) => BANKS[b].color);
+
+      const ctx = document.getElementById("donutChart").getContext("2d");
+      if (donutChart) donutChart.destroy();
+      donutChart = new Chart(ctx, {
+        type: "doughnut",
+        data: {
+          labels: chartLabels.length ? chartLabels : ["Sem seleção"],
+          datasets: [{
+            data: chartData.some((v) => v > 0) ? chartData : [1],
+            backgroundColor: chartData.some((v) => v > 0) ? chartColors : ["#1e293b"],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: true,
+          cutout: "72%",
+          plugins: {
+            legend: { display: false }
+          }
+        }
+      });
+
+      // Rastreabilidade dos próximos 6 meses (parcelas vigentes no período dos bancos selecionados)
+      const baseYM = todayISO().slice(0, 7);
+      const forecastEl = document.getElementById("six-month-forecast");
+      forecastEl.innerHTML = "";
+      const months6 = [];
+      for (let i = 0; i < 6; i++) {
+        const ym = addMonthsKey(baseYM, i);
+        const mItems = allInstallments.filter(
+          (it) => it.monthKey === ym && state.selectedBanks.includes(it.bank)
+        );
+        const mParcelado = mItems.filter((it) => it.installments > 1).reduce((a, b) => a + b.amount, 0);
+        const mTotal = mItems.reduce((a, b) => a + b.amount, 0);
+        months6.push({ ym, mParcelado, mTotal, items: mItems });
+
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = `forecast-pill ${state.selectedForecastMonth === ym ? "selected-month" : ""}`;
+        pill.innerHTML = `
+          <span class="m-title">${formatMonthPt(ym)}</span>
+          <span class="m-val">${formatBRL(mParcelado)}</span>
+          <span class="m-sub">Parcelas • Total ${formatBRL(mTotal)}</span>
+        `;
+        pill.addEventListener("click", () => {
+          state.selectedForecastMonth = state.selectedForecastMonth === ym ? null : ym;
+          saveState();
+          renderGastos();
+        });
+        forecastEl.appendChild(pill);
+      }
+
+      const detailEl = document.getElementById("forecast-detail");
+      if (state.selectedForecastMonth) {
+        const chosen = months6.find((m) => m.ym === state.selectedForecastMonth);
+        const parcOnly = (chosen ? chosen.items : []).filter((it) => it.installments > 1);
+        detailEl.style.display = "flex";
+        if (!parcOnly.length) {
+          detailEl.innerHTML = `<span>Nenhuma parcela futura em <strong>${formatMonthPt(state.selectedForecastMonth)}</strong> para os emissores selecionados.</span>`;
+        } else {
+          const listStr = parcOnly
+            .map((p) => `${p.desc} (${p.installmentNumber}/${p.installments} — ${formatBRL(p.amount)})`)
+            .join(" • ");
+          detailEl.innerHTML = `<div><strong>${formatMonthPt(state.selectedForecastMonth)}:</strong> ${listStr}</div>`;
+        }
+      } else {
+        detailEl.style.display = "none";
+      }
+
+      // Extrato
+      const extractEl = document.getElementById("extract-list");
+      const sorted = [...filtered].sort((a, b) => b.dueDate.localeCompare(a.dueDate));
+      document.getElementById("extract-count").textContent = `${sorted.length} ${sorted.length === 1 ? "item" : "itens"}`;
+
+      if (!sorted.length) {
+        extractEl.innerHTML = `<div class="empty-state">Nenhum lançamento encontrado para o filtro atual.</div>`;
+      } else {
+        extractEl.innerHTML = "";
+        for (const it of sorted) {
+          const row = document.createElement("div");
+          row.className = "tx-row";
+          const parcLabel = it.installments > 1 ? ` • Parcela ${it.installmentNumber}/${it.installments}` : " • À vista";
+          row.innerHTML = `
+            <div class="tx-main">
+              <span class="tx-title">${escapeHtml(it.desc)}${parcLabel}</span>
+              <span class="tx-meta">${BANKS[it.bank].label} • Venc. ${formatDatePt(it.dueDate)} • Total ${formatBRL(it.totalAmount)}</span>
+            </div>
+            <div class="tx-right">
+              <span class="tx-amount">${formatBRL(it.amount)}</span>
+              <button class="btn-del" type="button" title="Excluir compra inteira">Excluir</button>
+            </div>
+          `;
+          row.querySelector(".btn-del").addEventListener("click", () => {
+            state.expenses = state.expenses.filter((e) => e.id !== it.expenseId);
+            saveState();
+            renderGastos();
+          });
+          extractEl.appendChild(row);
+        }
+      }
+
+      updateInstallmentPreview();
+    }
+
+    function formatDatePt(iso) {
+      const [y, m, d] = iso.split("-");
+      return `${d}/${m}/${y}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function updateInstallmentPreview() {
+      const total = parseFloat(document.getElementById("exp-amount").value) || 0;
+      const n = Math.max(1, parseInt(document.getElementById("exp-installments").value, 10) || 1);
+      const bank = document.getElementById("exp-bank").value;
+      const pDate = document.getElementById("exp-date").value || todayISO();
+      const customDue = document.getElementById("exp-due-date").value;
+
+      document.getElementById("boleto-due-field").style.display = bank === "Boleto" ? "flex" : "none";
+
+      const perParc = total / n;
+      const firstDue = computeDueDate(bank, pDate, 0, customDue);
+      const lastDue = computeDueDate(bank, pDate, n - 1, customDue);
+
+      document.getElementById("installment-preview").innerHTML = `
+        <span>Valor por parcela: <strong>${formatBRL(perParc)}</strong> (${n}x)</span>
+        <span>1.º venc.: <strong>${formatDatePt(firstDue)}</strong>${n > 1 ? ` • Último: <strong>${formatDatePt(lastDue)}</strong>` : ""}</span>
+      `;
+    }
+
+    function renderInvestimentos() {
+      const totalSaldo = state.buckets.reduce((a, b) => a + Number(b.balance || 0), 0);
+      const totalAporte = state.buckets.reduce((a, b) => a + Number(b.monthlyPlan || 0), 0);
+      const cdiAnnual = parseFloat(state.cdiRate) || 10.65;
+      const monthlyRate = Math.pow(1 + cdiAnnual / 100, 1 / 12) - 1;
+
+      document.getElementById("inv-total-saldo").textContent = formatBRL(totalSaldo);
+      document.getElementById("inv-aporte-mensal").textContent = formatBRL(totalAporte);
+      document.getElementById("inv-cdi-label").textContent = `${cdiAnnual.toFixed(2)}% a.a.`;
+      document.getElementById("cdi-rate-input").value = cdiAnnual;
+
+      const grid = document.getElementById("buckets-grid");
+      grid.innerHTML = "";
+
+      for (const b of state.buckets) {
+        const pct = b.target > 0 ? Math.min(100, (b.balance / b.target) * 100) : 0;
+        const proj12m = b.balance * Math.pow(1 + monthlyRate, 12) +
+          b.monthlyPlan * ((Math.pow(1 + monthlyRate, 12) - 1) / (monthlyRate || 1));
+
+        const card = document.createElement("div");
+        card.className = "bucket-card";
+        card.innerHTML = `
+          <div class="bucket-head">
+            <span class="bucket-name">${escapeHtml(b.name)}</span>
+            <span class="bucket-tag">${escapeHtml(b.horizon)}</span>
+          </div>
+          <div class="bucket-bal">${formatBRL(b.balance)}</div>
+          <div class="bucket-sub">Aporte planejado: <strong>${formatBRL(b.monthlyPlan)}</strong>/mês • Meta: ${formatBRL(b.target)}</div>
+          <div class="bucket-sub">Est. 12m (100% CDI): <strong>${formatBRL(proj12m)}</strong></div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${pct.toFixed(1)}%"></div>
+          </div>
+          <div class="bucket-actions">
+            <button class="btn-deposit" type="button">+ Depositar ${formatBRL(b.monthlyPlan)}</button>
+            <button class="btn-edit-sm" type="button">Ajustar</button>
+          </div>
+        `;
+
+        card.querySelector(".btn-deposit").addEventListener("click", () => {
+          const val = Number(b.monthlyPlan) || 0;
+          b.balance = Number(b.balance || 0) + val;
+          state.deposits.unshift({
+            id: `dep-${Date.now()}`,
+            bucketName: b.name,
+            amount: val,
+            date: todayISO()
+          });
+          saveState();
+          renderInvestimentos();
+        });
+
+        card.querySelector(".btn-edit-sm").addEventListener("click", () => {
+          const novoAporte = prompt(`Aporte mensal para ${b.name} (R$):`, b.monthlyPlan);
+          if (novoAporte !== null && !isNaN(parseFloat(novoAporte))) {
+            b.monthlyPlan = Math.max(0, parseFloat(novoAporte));
+          }
+          const novaMeta = prompt(`Meta alvo para ${b.name} (R$):`, b.target);
+          if (novaMeta !== null && !isNaN(parseFloat(novaMeta))) {
+            b.target = Math.max(1, parseFloat(novaMeta));
+          }
+          saveState();
+          renderInvestimentos();
+        });
+
+        grid.appendChild(card);
+      }
+
+      const histEl = document.getElementById("deposits-history");
+      if (!state.deposits.length) {
+        histEl.innerHTML = `<div class="empty-state">Nenhum aporte registrado ainda. Toque em "+ Depositar" em uma caixinha.</div>`;
+      } else {
+        histEl.innerHTML = "";
+        for (const d of state.deposits.slice(0, 20)) {
+          const row = document.createElement("div");
+          row.className = "tx-row";
+          row.innerHTML = `
+            <div class="tx-main">
+              <span class="tx-title">${escapeHtml(d.bucketName)}</span>
+              <span class="tx-meta">Aporte em ${formatDatePt(d.date)}</span>
+            </div>
+            <span class="tx-amount" style="color:var(--accent-2);">+${formatBRL(d.amount)}</span>
+          `;
+          histEl.appendChild(row);
+        }
+      }
+    }
+
+    // Eventos
+    document.getElementById("nav-gastos").addEventListener("click", () => switchTab("gastos"));
+    document.getElementById("nav-investimentos").addEventListener("click", () => switchTab("investimentos"));
+
+    document.getElementById("mode-geral").addEventListener("click", () => {
+      state.viewMode = "geral";
+      saveState();
+      renderGastos();
+    });
+
+    document.getElementById("mode-mensal").addEventListener("click", () => {
+      state.viewMode = "mensal";
+      saveState();
+      renderGastos();
+    });
+
+    document.getElementById("prev-month").addEventListener("click", () => {
+      state.selectedMonth = addMonthsKey(state.selectedMonth, -1);
+      saveState();
+      renderGastos();
+    });
+
+    document.getElementById("next-month").addEventListener("click", () => {
+      state.selectedMonth = addMonthsKey(state.selectedMonth, 1);
+      saveState();
+      renderGastos();
+    });
+
+    ["exp-amount", "exp-installments", "exp-bank", "exp-date", "exp-due-date"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", updateInstallmentPreview);
+      document.getElementById(id).addEventListener("change", updateInstallmentPreview);
+    });
+
+    document.getElementById("expense-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const desc = document.getElementById("exp-desc").value.trim();
+      const bank = document.getElementById("exp-bank").value;
+      const totalAmount = parseFloat(document.getElementById("exp-amount").value);
+      const installments = Math.max(1, parseInt(document.getElementById("exp-installments").value, 10) || 1);
+      const purchaseDate = document.getElementById("exp-date").value || todayISO();
+      const customDueDate = document.getElementById("exp-due-date").value || null;
+
+      if (!desc || isNaN(totalAmount) || totalAmount <= 0) return;
+
+      state.expenses.push({
+        id: `exp-${Date.now()}`,
+        desc,
+        bank,
+        totalAmount,
+        installments,
+        purchaseDate,
+        customDueDate
+      });
+
+      // Mantém a visão no mês da 1.ª parcela para facilitar conferência imediata
+      const firstDueYM = computeDueDate(bank, purchaseDate, 0, customDueDate).slice(0, 7);
+      state.selectedMonth = firstDueYM;
+
+      saveState();
+      document.getElementById("exp-desc").value = "";
+      document.getElementById("exp-amount").value = "";
+      document.getElementById("exp-installments").value = "1";
+      renderGastos();
+    });
+
+    document.getElementById("cdi-rate-input").addEventListener("change", (e) => {
+      const val = parseFloat(e.target.value);
+      if (!isNaN(val) && val > 0) {
+        state.cdiRate = val;
+        saveState();
+        renderInvestimentos();
+      }
+    });
+
+    // Backup e Restauração JSON
+    document.getElementById("btn-export").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `meu-bolso-backup-${todayISO()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("btn-import").addEventListener("click", () => {
+      document.getElementById("import-file").click();
+    });
+
+    document.getElementById("import-file").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(reader.result);
+          state = { ...getDefaultState(), ...imported };
+          saveState();
+          switchTab(state.activeTab || "gastos");
+        } catch {
+          alert("Arquivo de backup inválido.");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    // Inicialização
+    document.getElementById("exp-date").value = todayISO();
+    document.getElementById("exp-due-date").value = todayISO();
+    switchTab(state.activeTab || "gastos");
+  </script>
+</body>
+</html>
