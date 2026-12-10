@@ -237,7 +237,7 @@
       color: var(--text);
     }
 
-    /* Tabela 2 colunas: Fixo x Variável */
+    /* Tabela 2 colunas com retângulo de rolagem interna */
     .two-col-table {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -247,13 +247,15 @@
     .col-box {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 10px;
       min-width: 0;
+      display: flex;
+      flex-direction: column;
     }
 
     .col-header {
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 800;
       padding-bottom: 8px;
       margin-bottom: 8px;
@@ -264,40 +266,71 @@
     }
 
     .col-header span.sub-sum {
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       color: var(--accent);
     }
 
-    .col-item {
-      padding: 8px 0;
-      border-bottom: 1px dashed var(--border);
+    .col-scroll-list {
+      height: 225px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding-right: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
-    .col-item:last-child {
-      border-bottom: none;
-      padding-bottom: 2px;
+    .col-scroll-list::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .col-scroll-list::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+
+    .col-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .col-item-top {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .bullet-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
     }
 
     .col-item-name {
       font-size: 0.86rem;
       font-weight: 700;
       color: var(--text);
-      display: block;
+      line-height: 1.25;
+      word-break: break-word;
     }
 
     .col-item-val {
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 800;
       color: var(--text);
-      display: block;
-      margin-top: 1px;
+      padding-left: 15px;
     }
 
     .col-item-inst {
-      font-size: 0.72rem;
+      font-size: 0.73rem;
       color: var(--muted);
-      display: block;
-      margin-top: 2px;
+      padding-left: 15px;
     }
 
     /* Gráfico de Rosca */
@@ -689,8 +722,8 @@
     .empty-state {
       text-align: center;
       color: var(--muted);
-      font-size: 0.86rem;
-      padding: 16px 8px;
+      font-size: 0.84rem;
+      padding: 24px 8px;
     }
   </style>
 </head>
@@ -748,7 +781,7 @@
         </div>
       </div>
 
-      <!-- Formulário ocultável / expansível para deixar a tela mais clean -->
+      <!-- Formulário ocultável / expansível -->
       <div class="card" id="form-card" style="display:none;">
         <div class="card-title">
           <span>Nova Saída</span>
@@ -800,11 +833,11 @@
         </form>
       </div>
 
-      <!-- Tabela de 2 Colunas: Gasto Fixo x Gasto Variável -->
+      <!-- Tabela de 2 Colunas com retângulo de rolagem interna -->
       <div class="card">
         <div class="card-title">
           <span>Fixo × Variável</span>
-          <span style="font-size:0.74rem;color:var(--muted);">Valor total</span>
+          <span style="font-size:0.74rem;color:var(--muted);">Role dentro da caixa</span>
         </div>
         <div class="two-col-table">
           <div class="col-box">
@@ -812,14 +845,14 @@
               <span>Gasto Fixo</span>
               <span class="sub-sum" id="sum-fixo">R$ 0,00</span>
             </div>
-            <div id="list-fixo"></div>
+            <div class="col-scroll-list" id="list-fixo"></div>
           </div>
           <div class="col-box">
             <div class="col-header">
               <span>Gasto Variável</span>
               <span class="sub-sum" id="sum-variavel">R$ 0,00</span>
             </div>
-            <div id="list-variavel"></div>
+            <div class="col-scroll-list" id="list-variavel"></div>
           </div>
         </div>
       </div>
@@ -980,7 +1013,6 @@
       return `${target.getFullYear()}-${String(target.getMonth() + 1).padStart(2, "0")}-${String(clampedDay).padStart(2, "0")}`;
     }
 
-    // Cada registro individual (inclusive cada parcela) tem seu próprio `itemId` para exclusão 100% individual
     function createLaunchItems({ desc, expenseType, bank, totalAmount, installments, purchaseDate, customDueDate }) {
       const n = Math.max(1, parseInt(installments, 10) || 1);
       const total = Number(totalAmount);
@@ -1104,7 +1136,7 @@
       document.getElementById("stat-avista").textContent = formatBRL(totalAvista);
       document.getElementById("stat-parcelado").textContent = formatBRL(totalParcelado);
 
-      // Tabela 2 colunas: Fixo x Variável (agrupando por item/compra para mostrar nome, valor total e parcelamento)
+      // Tabela 2 colunas: Fixo x Variável em formato de lista com rolagem interna
       const fixoItems = filtered.filter((it) => it.expenseType === "fixo");
       const varItems = filtered.filter((it) => it.expenseType !== "fixo");
 
@@ -1116,10 +1148,8 @@
               desc: it.desc,
               totalAmount: it.totalAmount,
               installments: it.installments,
-              countShown: 1
+              color: BANKS[it.bank] ? BANKS[it.bank].color : "#0284c7"
             });
-          } else {
-            map.get(it.batchId).countShown += 1;
           }
         }
         return Array.from(map.values());
@@ -1145,7 +1175,10 @@
           const div = document.createElement("div");
           div.className = "col-item";
           div.innerHTML = `
-            <span class="col-item-name">${escapeHtml(r.desc)}</span>
+            <div class="col-item-top">
+              <span class="bullet-dot" style="background:${r.color}"></span>
+              <span class="col-item-name">${escapeHtml(r.desc)}</span>
+            </div>
             <span class="col-item-val">${formatBRL(r.totalAmount)}</span>
             <span class="col-item-inst">${instText}</span>
           `;
