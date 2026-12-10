@@ -2,26 +2,29 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffffff" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>Meu Bolso — Gastos & Caixinhas</title>
   <link id="pwa-manifest" rel="manifest" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
     :root {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-2: #1e293b;
-      --border: #263349;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #22c55e;
-      --danger: #ef4444;
-      --radius: 18px;
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --accent-2: #16a34a;
+      --accent-2-soft: #dcfce7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --radius: 16px;
     }
 
     * {
@@ -37,6 +40,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background: var(--bg);
       color: var(--text);
+      font-size: 16px;
       line-height: 1.45;
     }
 
@@ -48,29 +52,29 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(11, 17, 32, 0.94);
-      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       padding: 14px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .app-title {
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       font-weight: 800;
       margin: 0;
+      color: var(--text);
     }
 
     .badge-offline {
-      font-size: 0.7rem;
-      font-weight: 600;
+      font-size: 0.72rem;
+      font-weight: 700;
       color: var(--accent-2);
-      background: rgba(34, 197, 94, 0.14);
-      border: 1px solid rgba(34, 197, 94, 0.35);
-      padding: 2px 8px;
+      background: var(--accent-2-soft);
+      padding: 3px 9px;
       border-radius: 999px;
     }
 
@@ -84,24 +88,23 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 7px 11px;
-      font-size: 0.78rem;
-      font-weight: 600;
+      padding: 8px 11px;
+      font-size: 0.8rem;
+      font-weight: 700;
       cursor: pointer;
     }
 
     .container {
       width: 100%;
-      max-width: 480px;
+      max-width: 540px;
       margin: 0 auto;
-      padding: 14px;
+      padding: 16px;
     }
 
-    /* Empilha os cards sempre em coluna (um embaixo do outro) */
     .tab-panel {
       display: none;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
       width: 100%;
     }
 
@@ -116,12 +119,13 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 16px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
     }
 
     .card-title {
       margin: 0 0 12px;
-      font-size: 0.98rem;
-      font-weight: 700;
+      font-size: 1rem;
+      font-weight: 800;
       color: var(--text);
       display: flex;
       align-items: center;
@@ -129,10 +133,39 @@
       gap: 8px;
     }
 
+    .top-cta-row {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .btn-new-expense {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-go-extract {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .segmented {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      background: var(--surface-2);
+      background: var(--bg);
       padding: 4px;
       border-radius: 12px;
       border: 1px solid var(--border);
@@ -146,13 +179,14 @@
       padding: 9px 10px;
       border-radius: 9px;
       font-weight: 700;
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       cursor: pointer;
     }
 
     .seg-btn.active {
-      background: var(--accent);
-      color: #061322;
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
     }
 
     .month-bar {
@@ -189,19 +223,84 @@
     }
 
     .mini-stat .label {
-      font-size: 0.68rem;
+      font-size: 0.72rem;
       color: var(--muted);
+      font-weight: 600;
       display: block;
     }
 
     .mini-stat .val {
-      font-size: 0.88rem;
+      font-size: 0.95rem;
       font-weight: 800;
-      margin-top: 3px;
+      margin-top: 2px;
       display: block;
-      word-break: break-word;
+      color: var(--text);
     }
 
+    /* Tabela 2 colunas: Fixo x Variável */
+    .two-col-table {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .col-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      min-width: 0;
+    }
+
+    .col-header {
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .col-header span.sub-sum {
+      font-size: 0.88rem;
+      color: var(--accent);
+    }
+
+    .col-item {
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .col-item:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .col-item-name {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+      display: block;
+    }
+
+    .col-item-val {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text);
+      display: block;
+      margin-top: 1px;
+    }
+
+    .col-item-inst {
+      font-size: 0.72rem;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* Gráfico de Rosca */
     .donut-layout {
       display: flex;
       flex-direction: column;
@@ -229,12 +328,13 @@
     }
 
     .donut-center small {
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       color: var(--muted);
+      font-weight: 600;
     }
 
     .donut-center strong {
-      font-size: 1rem;
+      font-size: 1.02rem;
       font-weight: 800;
       color: var(--text);
     }
@@ -256,12 +356,11 @@
       border-radius: 12px;
       padding: 10px 12px;
       cursor: pointer;
-      user-select: none;
     }
 
     .check-item.checked {
-      border-color: rgba(56, 189, 248, 0.55);
-      background: rgba(56, 189, 248, 0.08);
+      border-color: var(--accent);
+      background: var(--accent-soft);
     }
 
     .check-left {
@@ -286,19 +385,19 @@
     }
 
     .bank-name {
-      font-size: 0.85rem;
-      font-weight: 600;
+      font-size: 0.88rem;
+      font-weight: 700;
       display: block;
     }
 
     .bank-due {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       color: var(--muted);
     }
 
     .bank-sum {
-      font-size: 0.86rem;
-      font-weight: 700;
+      font-size: 0.9rem;
+      font-weight: 800;
       white-space: nowrap;
     }
 
@@ -320,18 +419,18 @@
 
     .forecast-pill.selected-month {
       border-color: var(--accent);
-      background: rgba(56, 189, 248, 0.14);
+      background: var(--accent-soft);
     }
 
     .forecast-pill .m-title {
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 700;
       text-transform: capitalize;
       display: block;
     }
 
     .forecast-pill .m-val {
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       font-weight: 800;
       color: var(--accent);
       margin-top: 2px;
@@ -339,7 +438,7 @@
     }
 
     .forecast-pill .m-sub {
-      font-size: 0.69rem;
+      font-size: 0.72rem;
       color: var(--muted);
       margin-top: 2px;
       display: block;
@@ -348,7 +447,7 @@
     .form-grid {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 11px;
     }
 
     .field {
@@ -358,9 +457,9 @@
     }
 
     .field label {
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-weight: 600;
+      font-size: 0.82rem;
+      color: var(--text);
+      font-weight: 700;
     }
 
     .field input,
@@ -368,10 +467,10 @@
       width: 100%;
       background: var(--surface-2);
       color: var(--text);
-      border: 1px solid var(--border);
+      border: 1px solid #cbd5e1;
       border-radius: 12px;
       padding: 11px 12px;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       outline: none;
     }
 
@@ -382,12 +481,12 @@
 
     .calc-preview {
       margin-top: 10px;
-      background: rgba(56, 189, 248, 0.09);
-      border: 1px dashed rgba(56, 189, 248, 0.45);
+      background: var(--accent-soft);
+      border: 1px solid #7dd3fc;
       border-radius: 12px;
       padding: 10px 12px;
-      font-size: 0.82rem;
-      color: #e2e8f0;
+      font-size: 0.84rem;
+      color: var(--text);
       display: flex;
       flex-direction: column;
       gap: 4px;
@@ -397,11 +496,11 @@
       margin-top: 12px;
       width: 100%;
       background: var(--accent);
-      color: #051220;
+      color: #ffffff;
       border: none;
-      border-radius: 13px;
+      border-radius: 12px;
       padding: 13px 14px;
-      font-size: 0.96rem;
+      font-size: 0.98rem;
       font-weight: 800;
       cursor: pointer;
     }
@@ -430,12 +529,12 @@
 
     .tx-title {
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       display: block;
     }
 
     .tx-meta {
-      font-size: 0.73rem;
+      font-size: 0.75rem;
       color: var(--muted);
       display: block;
       margin-top: 2px;
@@ -450,17 +549,17 @@
 
     .tx-amount {
       font-weight: 800;
-      font-size: 0.92rem;
-      color: #fca5a5;
+      font-size: 0.94rem;
+      color: var(--danger);
     }
 
     .btn-del {
-      background: rgba(239, 68, 68, 0.15);
-      color: #f87171;
-      border: 1px solid rgba(239, 68, 68, 0.35);
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fca5a5;
       border-radius: 8px;
-      padding: 6px 9px;
-      font-size: 0.74rem;
+      padding: 6px 10px;
+      font-size: 0.76rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -479,6 +578,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
     }
 
     .bucket-head {
@@ -489,15 +589,15 @@
     }
 
     .bucket-name {
-      font-weight: 700;
-      font-size: 0.96rem;
+      font-weight: 800;
+      font-size: 0.98rem;
     }
 
     .bucket-tag {
-      font-size: 0.7rem;
-      padding: 3px 8px;
+      font-size: 0.72rem;
+      padding: 3px 9px;
       border-radius: 999px;
-      background: rgba(56, 189, 248, 0.14);
+      background: var(--accent-soft);
       color: var(--accent);
       font-weight: 700;
     }
@@ -509,13 +609,13 @@
     }
 
     .bucket-sub {
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       color: var(--muted);
     }
 
     .progress-track {
       height: 8px;
-      background: #0f172a;
+      background: #e2e8f0;
       border-radius: 999px;
       overflow: hidden;
     }
@@ -535,11 +635,11 @@
     .btn-deposit {
       flex: 1;
       background: var(--accent-2);
-      color: #052010;
+      color: #ffffff;
       border: none;
       border-radius: 11px;
       padding: 10px 12px;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       font-weight: 800;
       cursor: pointer;
     }
@@ -550,8 +650,8 @@
       border: 1px solid var(--border);
       border-radius: 11px;
       padding: 10px 12px;
-      font-size: 0.8rem;
-      font-weight: 600;
+      font-size: 0.82rem;
+      font-weight: 700;
       cursor: pointer;
     }
 
@@ -561,8 +661,7 @@
       left: 0;
       right: 0;
       z-index: 30;
-      background: rgba(15, 23, 42, 0.97);
-      backdrop-filter: blur(12px);
+      background: #ffffff;
       border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -576,26 +675,22 @@
       color: var(--muted);
       border-radius: 12px;
       padding: 10px 12px;
-      font-size: 0.9rem;
-      font-weight: 700;
+      font-size: 0.92rem;
+      font-weight: 800;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
     }
 
     .nav-tab.active {
-      background: rgba(56, 189, 248, 0.16);
+      background: var(--accent-soft);
       color: var(--accent);
-      border-color: rgba(56, 189, 248, 0.4);
+      border-color: #7dd3fc;
     }
 
     .empty-state {
       text-align: center;
       color: var(--muted);
-      font-size: 0.85rem;
-      padding: 18px 10px;
+      font-size: 0.86rem;
+      padding: 16px 8px;
     }
   </style>
 </head>
@@ -617,8 +712,8 @@
     <section id="tab-gastos" class="tab-panel active-panel">
       <div class="card">
         <div class="card-title">
-          <span>Visão de Gastos</span>
-          <span id="view-badge" style="font-size:0.76rem;color:var(--accent);">Geral</span>
+          <span>Resumo de Gastos</span>
+          <span id="view-badge" style="font-size:0.78rem;color:var(--accent);">Geral</span>
         </div>
 
         <div class="segmented" role="tablist">
@@ -646,15 +741,31 @@
             <span class="val" id="stat-parcelado">R$ 0,00</span>
           </div>
         </div>
+
+        <div class="top-cta-row">
+          <button class="btn-new-expense" id="btn-open-form" type="button">+ Adicionar Nova Saída</button>
+          <button class="btn-go-extract" id="btn-go-extract" type="button">Ir para Extrato ↓</button>
+        </div>
       </div>
 
-      <div class="card">
-        <div class="card-title"><span>Registrar Saída</span></div>
+      <!-- Formulário ocultável / expansível para deixar a tela mais clean -->
+      <div class="card" id="form-card" style="display:none;">
+        <div class="card-title">
+          <span>Nova Saída</span>
+          <button class="btn-ghost" id="btn-close-form" type="button">Fechar</button>
+        </div>
         <form id="expense-form">
           <div class="form-grid">
             <div class="field">
               <label for="exp-desc">Descrição</label>
-              <input id="exp-desc" type="text" placeholder="Ex.: Uber, Mercado, Tênis" required />
+              <input id="exp-desc" type="text" placeholder="Ex.: Uber, Mercado, Internet" required />
+            </div>
+            <div class="field">
+              <label for="exp-type">Tipo de Gasto</label>
+              <select id="exp-type">
+                <option value="variavel">Gasto Variável</option>
+                <option value="fixo">Gasto Fixo</option>
+              </select>
             </div>
             <div class="field">
               <label for="exp-bank">Banco / Meio</label>
@@ -685,13 +796,38 @@
           </div>
 
           <div class="calc-preview" id="installment-preview"></div>
-          <button class="btn-primary" type="submit">Registrar Saída</button>
+          <button class="btn-primary" type="submit">Salvar Saída</button>
         </form>
       </div>
 
+      <!-- Tabela de 2 Colunas: Gasto Fixo x Gasto Variável -->
       <div class="card">
         <div class="card-title">
-          <span>Gráfico de Rosca por Emissor</span>
+          <span>Fixo × Variável</span>
+          <span style="font-size:0.74rem;color:var(--muted);">Valor total</span>
+        </div>
+        <div class="two-col-table">
+          <div class="col-box">
+            <div class="col-header">
+              <span>Gasto Fixo</span>
+              <span class="sub-sum" id="sum-fixo">R$ 0,00</span>
+            </div>
+            <div id="list-fixo"></div>
+          </div>
+          <div class="col-box">
+            <div class="col-header">
+              <span>Gasto Variável</span>
+              <span class="sub-sum" id="sum-variavel">R$ 0,00</span>
+            </div>
+            <div id="list-variavel"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gráfico de Rosca + Checklist -->
+      <div class="card">
+        <div class="card-title">
+          <span>Por Emissor</span>
           <span style="font-size:0.74rem;color:var(--muted);">Toque no checklist</span>
         </div>
         <div class="donut-layout">
@@ -706,6 +842,7 @@
         </div>
       </div>
 
+      <!-- Parcelas Futuras (6 meses) -->
       <div class="card">
         <div class="card-title">
           <span>Parcelas Futuras (6 Meses)</span>
@@ -715,7 +852,8 @@
         <div id="forecast-detail" class="calc-preview" style="margin-top:10px;display:none;"></div>
       </div>
 
-      <div class="card">
+      <!-- Extrato com exclusão individual -->
+      <div class="card" id="extract-card">
         <div class="card-title">
           <span>Extrato</span>
           <span id="extract-count" style="font-size:0.76rem;color:var(--muted);">0 itens</span>
@@ -769,9 +907,9 @@
     (function setupManifest() {
       const svgIcon = encodeURIComponent(
         `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-          <rect width="128" height="128" rx="28" fill="#0f172a"/>
-          <circle cx="64" cy="64" r="36" fill="none" stroke="#38bdf8" stroke-width="12"/>
-          <circle cx="64" cy="64" r="14" fill="#22c55e"/>
+          <rect width="128" height="128" rx="28" fill="#0284c7"/>
+          <circle cx="64" cy="64" r="34" fill="none" stroke="#ffffff" stroke-width="11"/>
+          <circle cx="64" cy="64" r="13" fill="#22c55e"/>
         </svg>`
       );
       const manifest = {
@@ -779,8 +917,8 @@
         short_name: "Meu Bolso",
         start_url: ".",
         display: "standalone",
-        background_color: "#0b1120",
-        theme_color: "#0f172a",
+        background_color: "#f4f6f9",
+        theme_color: "#ffffff",
         icons: [
           {
             src: `data:image/svg+xml,${svgIcon}`,
@@ -794,14 +932,14 @@
       document.getElementById("pwa-manifest").href = URL.createObjectURL(blob);
     })();
 
-    const STORAGE_KEY = "meu_bolso_state_v2";
+    const STORAGE_KEY = "meu_bolso_state_v3";
 
     const BANKS = {
       Bradesco: { label: "Bradesco (Cartão Amazon)", dueRule: "Vence dia 18", dueDay: 18, color: "#e11d48" },
       Itau:     { label: "Itaú", dueRule: "Vence dia 15", dueDay: 15, color: "#f97316" },
-      Nubank:   { label: "Nubank", dueRule: "Vence dia 1.º", dueDay: 1, color: "#a855f7" },
-      C6:       { label: "C6 — Cartão Mãe", dueRule: "Vence dia 15", dueDay: 15, color: "#06b6d4" },
-      Boleto:   { label: "Boleto", dueRule: "Data livre", dueDay: null, color: "#eab308" }
+      Nubank:   { label: "Nubank", dueRule: "Vence dia 1.º", dueDay: 1, color: "#9333ea" },
+      C6:       { label: "C6 — Cartão Mãe", dueRule: "Vence dia 15", dueDay: 15, color: "#0284c7" },
+      Boleto:   { label: "Boleto", dueRule: "Data livre", dueDay: null, color: "#ca8a04" }
     };
 
     function todayISO() {
@@ -842,6 +980,34 @@
       return `${target.getFullYear()}-${String(target.getMonth() + 1).padStart(2, "0")}-${String(clampedDay).padStart(2, "0")}`;
     }
 
+    // Cada registro individual (inclusive cada parcela) tem seu próprio `itemId` para exclusão 100% individual
+    function createLaunchItems({ desc, expenseType, bank, totalAmount, installments, purchaseDate, customDueDate }) {
+      const n = Math.max(1, parseInt(installments, 10) || 1);
+      const total = Number(totalAmount);
+      const perInstallment = total / n;
+      const batchId = `grp-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+      const out = [];
+
+      for (let i = 0; i < n; i++) {
+        const dueDate = computeDueDate(bank, purchaseDate, i, customDueDate);
+        out.push({
+          itemId: `${batchId}-p${i + 1}`,
+          batchId,
+          desc,
+          expenseType: expenseType || "variavel",
+          bank,
+          totalAmount: total,
+          installments: n,
+          installmentNumber: i + 1,
+          amount: perInstallment,
+          purchaseDate,
+          dueDate,
+          monthKey: dueDate.slice(0, 7)
+        });
+      }
+      return out;
+    }
+
     function getDefaultState() {
       const nowYM = todayISO().slice(0, 7);
       return {
@@ -850,11 +1016,33 @@
         selectedMonth: nowYM,
         selectedForecastMonth: null,
         selectedBanks: Object.keys(BANKS),
+        formOpen: false,
         cdiRate: 10.65,
-        expenses: [
-          { id: "ex-1", desc: "Uber", bank: "Nubank", totalAmount: 30, installments: 1, purchaseDate: `${nowYM}-05` },
-          { id: "ex-2", desc: "Mercado", bank: "Bradesco", totalAmount: 180, installments: 6, purchaseDate: `${nowYM}-08` },
-          { id: "ex-3", desc: "Compra Casa", bank: "C6", totalAmount: 240, installments: 3, purchaseDate: `${nowYM}-10` }
+        items: [
+          ...createLaunchItems({
+            desc: "Uber",
+            expenseType: "variavel",
+            bank: "Nubank",
+            totalAmount: 30,
+            installments: 1,
+            purchaseDate: `${nowYM}-05`
+          }),
+          ...createLaunchItems({
+            desc: "Mercado",
+            expenseType: "variavel",
+            bank: "Bradesco",
+            totalAmount: 180,
+            installments: 6,
+            purchaseDate: `${nowYM}-08`
+          }),
+          ...createLaunchItems({
+            desc: "Plano Gato / Casa",
+            expenseType: "fixo",
+            bank: "C6",
+            totalAmount: 240,
+            installments: 3,
+            purchaseDate: `${nowYM}-10`
+          })
         ],
         buckets: [
           { id: "aposentadoria", name: "Aposentadoria", horizon: "50–60 anos", balance: 0, monthlyPlan: 630, target: 150000 },
@@ -870,7 +1058,8 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return getDefaultState();
-        return { ...getDefaultState(), ...JSON.parse(raw) };
+        const parsed = JSON.parse(raw);
+        return { ...getDefaultState(), ...parsed };
       } catch {
         return getDefaultState();
       }
@@ -881,31 +1070,6 @@
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
-
-    function expandInstallments() {
-      const items = [];
-      for (const exp of state.expenses) {
-        const n = Math.max(1, parseInt(exp.installments, 10) || 1);
-        const perInstallment = Number(exp.totalAmount) / n;
-        for (let i = 0; i < n; i++) {
-          const dueDate = computeDueDate(exp.bank, exp.purchaseDate, i, exp.customDueDate);
-          items.push({
-            id: `${exp.id}-p${i + 1}`,
-            expenseId: exp.id,
-            desc: exp.desc,
-            bank: exp.bank,
-            totalAmount: Number(exp.totalAmount),
-            installments: n,
-            installmentNumber: i + 1,
-            amount: perInstallment,
-            purchaseDate: exp.purchaseDate,
-            dueDate,
-            monthKey: dueDate.slice(0, 7)
-          });
-        }
-      }
-      return items;
     }
 
     function switchTab(tab) {
@@ -926,10 +1090,11 @@
       document.getElementById("view-badge").textContent = isMensal ? `Mensal (${formatMonthPt(state.selectedMonth)})` : "Geral";
       document.getElementById("month-selector").style.display = isMensal ? "flex" : "none";
       document.getElementById("current-month-label").textContent = formatMonthPt(state.selectedMonth);
+      document.getElementById("form-card").style.display = state.formOpen ? "block" : "none";
 
-      const allInstallments = expandInstallments();
-      const periodInstallments = allInstallments.filter((it) => (isMensal ? it.monthKey === state.selectedMonth : true));
-      const filtered = periodInstallments.filter((it) => state.selectedBanks.includes(it.bank));
+      const allItems = state.items || [];
+      const periodItems = allItems.filter((it) => (isMensal ? it.monthKey === state.selectedMonth : true));
+      const filtered = periodItems.filter((it) => state.selectedBanks.includes(it.bank));
 
       const totalCompras = filtered.reduce((acc, it) => acc + it.amount, 0);
       const totalAvista = filtered.filter((it) => it.installments === 1).reduce((acc, it) => acc + it.amount, 0);
@@ -939,9 +1104,62 @@
       document.getElementById("stat-avista").textContent = formatBRL(totalAvista);
       document.getElementById("stat-parcelado").textContent = formatBRL(totalParcelado);
 
+      // Tabela 2 colunas: Fixo x Variável (agrupando por item/compra para mostrar nome, valor total e parcelamento)
+      const fixoItems = filtered.filter((it) => it.expenseType === "fixo");
+      const varItems = filtered.filter((it) => it.expenseType !== "fixo");
+
+      function groupForTwoCol(list) {
+        const map = new Map();
+        for (const it of list) {
+          if (!map.has(it.batchId)) {
+            map.set(it.batchId, {
+              desc: it.desc,
+              totalAmount: it.totalAmount,
+              installments: it.installments,
+              countShown: 1
+            });
+          } else {
+            map.get(it.batchId).countShown += 1;
+          }
+        }
+        return Array.from(map.values());
+      }
+
+      const fixoGrouped = groupForTwoCol(fixoItems);
+      const varGrouped = groupForTwoCol(varItems);
+
+      document.getElementById("sum-fixo").textContent = formatBRL(fixoGrouped.reduce((a, b) => a + b.totalAmount, 0));
+      document.getElementById("sum-variavel").textContent = formatBRL(varGrouped.reduce((a, b) => a + b.totalAmount, 0));
+
+      function renderTwoColList(elId, rows, emptyText) {
+        const el = document.getElementById(elId);
+        if (!rows.length) {
+          el.innerHTML = `<div class="empty-state">${emptyText}</div>`;
+          return;
+        }
+        el.innerHTML = "";
+        for (const r of rows) {
+          const instText = r.installments > 1
+            ? `Parcelado em ${r.installments}x`
+            : `À vista (1x)`;
+          const div = document.createElement("div");
+          div.className = "col-item";
+          div.innerHTML = `
+            <span class="col-item-name">${escapeHtml(r.desc)}</span>
+            <span class="col-item-val">${formatBRL(r.totalAmount)}</span>
+            <span class="col-item-inst">${instText}</span>
+          `;
+          el.appendChild(div);
+        }
+      }
+
+      renderTwoColList("list-fixo", fixoGrouped, "Sem gastos fixos");
+      renderTwoColList("list-variavel", varGrouped, "Sem gastos variáveis");
+
+      // Checklist + Gráfico de Rosca
       const sumsByBank = {};
       for (const b of Object.keys(BANKS)) {
-        sumsByBank[b] = periodInstallments.filter((it) => it.bank === b).reduce((acc, it) => acc + it.amount, 0);
+        sumsByBank[b] = periodItems.filter((it) => it.bank === b).reduce((acc, it) => acc + it.amount, 0);
       }
 
       const checklistEl = document.getElementById("bank-checklist");
@@ -994,7 +1212,7 @@
           labels: chartLabels.length ? chartLabels : ["Sem seleção"],
           datasets: [{
             data: chartData.some((v) => v > 0) ? chartData : [1],
-            backgroundColor: chartData.some((v) => v > 0) ? chartColors : ["#1e293b"],
+            backgroundColor: chartData.some((v) => v > 0) ? chartColors : ["#e2e8f0"],
             borderWidth: 0
           }]
         },
@@ -1006,13 +1224,14 @@
         }
       });
 
+      // Parcelas futuras 6 meses
       const baseYM = todayISO().slice(0, 7);
       const forecastEl = document.getElementById("six-month-forecast");
       forecastEl.innerHTML = "";
       const months6 = [];
       for (let i = 0; i < 6; i++) {
         const ym = addMonthsKey(baseYM, i);
-        const mItems = allInstallments.filter((it) => it.monthKey === ym && state.selectedBanks.includes(it.bank));
+        const mItems = allItems.filter((it) => it.monthKey === ym && state.selectedBanks.includes(it.bank));
         const mParcelado = mItems.filter((it) => it.installments > 1).reduce((a, b) => a + b.amount, 0);
         const mTotal = mItems.reduce((a, b) => a + b.amount, 0);
         months6.push({ ym, mParcelado, mTotal, items: mItems });
@@ -1050,6 +1269,7 @@
         detailEl.style.display = "none";
       }
 
+      // Extrato com exclusão individual por itemId
       const extractEl = document.getElementById("extract-list");
       const sorted = [...filtered].sort((a, b) => b.dueDate.localeCompare(a.dueDate));
       document.getElementById("extract-count").textContent = `${sorted.length} ${sorted.length === 1 ? "item" : "itens"}`;
@@ -1062,10 +1282,11 @@
           const row = document.createElement("div");
           row.className = "tx-row";
           const parcLabel = it.installments > 1 ? ` • Parcela ${it.installmentNumber}/${it.installments}` : " • À vista";
+          const tipoLabel = it.expenseType === "fixo" ? "Fixo" : "Variável";
           row.innerHTML = `
             <div class="tx-main">
               <span class="tx-title">${escapeHtml(it.desc)}${parcLabel}</span>
-              <span class="tx-meta">${BANKS[it.bank].label} • Venc. ${formatDatePt(it.dueDate)} • Total ${formatBRL(it.totalAmount)}</span>
+              <span class="tx-meta">${tipoLabel} • ${BANKS[it.bank].label} • Venc. ${formatDatePt(it.dueDate)}</span>
             </div>
             <div class="tx-right">
               <span class="tx-amount">${formatBRL(it.amount)}</span>
@@ -1073,7 +1294,7 @@
             </div>
           `;
           row.querySelector(".btn-del").addEventListener("click", () => {
-            state.expenses = state.expenses.filter((e) => e.id !== it.expenseId);
+            state.items = state.items.filter((entry) => entry.itemId !== it.itemId);
             saveState();
             renderGastos();
           });
@@ -1206,6 +1427,23 @@
     document.getElementById("nav-gastos").addEventListener("click", () => switchTab("gastos"));
     document.getElementById("nav-investimentos").addEventListener("click", () => switchTab("investimentos"));
 
+    document.getElementById("btn-open-form").addEventListener("click", () => {
+      state.formOpen = true;
+      saveState();
+      renderGastos();
+      document.getElementById("exp-desc").focus();
+    });
+
+    document.getElementById("btn-close-form").addEventListener("click", () => {
+      state.formOpen = false;
+      saveState();
+      renderGastos();
+    });
+
+    document.getElementById("btn-go-extract").addEventListener("click", () => {
+      document.getElementById("extract-card").scrollIntoView({ behavior: "smooth" });
+    });
+
     document.getElementById("mode-geral").addEventListener("click", () => {
       state.viewMode = "geral";
       saveState();
@@ -1238,6 +1476,7 @@
     document.getElementById("expense-form").addEventListener("submit", (e) => {
       e.preventDefault();
       const desc = document.getElementById("exp-desc").value.trim();
+      const expenseType = document.getElementById("exp-type").value;
       const bank = document.getElementById("exp-bank").value;
       const totalAmount = parseFloat(document.getElementById("exp-amount").value);
       const installments = Math.max(1, parseInt(document.getElementById("exp-installments").value, 10) || 1);
@@ -1246,9 +1485,9 @@
 
       if (!desc || isNaN(totalAmount) || totalAmount <= 0) return;
 
-      state.expenses.push({
-        id: `exp-${Date.now()}`,
+      const created = createLaunchItems({
         desc,
+        expenseType,
         bank,
         totalAmount,
         installments,
@@ -1256,8 +1495,9 @@
         customDueDate
       });
 
-      const firstDueYM = computeDueDate(bank, purchaseDate, 0, customDueDate).slice(0, 7);
-      state.selectedMonth = firstDueYM;
+      state.items.push(...created);
+      state.selectedMonth = created[0].monthKey;
+      state.formOpen = false;
 
       saveState();
       document.getElementById("exp-desc").value = "";
