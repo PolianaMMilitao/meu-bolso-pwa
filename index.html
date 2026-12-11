@@ -729,6 +729,7 @@
       border-color: #7dd3fc;
     }
 
+    /* Pop-up Simular Sobra */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1094,110 +1095,681 @@
       Boleto:      { label: "Boleto", dueRule: "Data livre", dueDay: null, color: "#0284c7" }
     };
 
-    const INITIAL_XLS_ITEMS = [
-      {"itemId":"xls-0-m0","batchId":"xls-batch-0","desc":"Amazon","comment":"","expenseType":"variavel","bank":"Bradesco","method":"Credito","totalAmount":35.2,"installments":5,"installmentNumber":5,"amount":35.2,"purchaseDate":"2026-12-05","dueDate":"2026-12-18","monthKey":"2026-12"},
-      {"itemId":"xls-1-m0","batchId":"xls-batch-1","desc":"Farmacia","comment":"","expenseType":"variavel","bank":"Bradesco","method":"Credito","totalAmount":74.98,"installments":2,"installmentNumber":2,"amount":74.98,"purchaseDate":"2026-12-05","dueDate":"2026-12-18","monthKey":"2026-12"},
-      {"itemId":"xls-2-m0","batchId":"xls-batch-2","desc":"Uber","comment":"","expenseType":"variavel","bank":"Bradesco","method":"Credito","totalAmount":29.96,"installments":1,"installmentNumber":1,"amount":29.96,"purchaseDate":"2026-12-05","dueDate":"2026-12-18","monthKey":"2026-12"},
-      {"itemId":"xls-3-m0","batchId":"xls-batch-3","desc":"Uber","comment":"","expenseType":"variavel","bank":"Bradesco","method":"Credito","totalAmount":27.96,"installments":1,"installmentNumber":1,"amount":27.96,"purchaseDate":"2026-12-05","dueDate":"2026-12-18","monthKey":"2026-12"},
-      {"itemId":"xls-4-m0","batchId":"xls-batch-4","desc":"Uber","comment":"","expenseType":"variavel","bank":"Bradesco","method":"Credito","totalAmount":16.95,"installments":1,"installmentNumber":1,"amount":16.95,"purchaseDate":"2026-12-05","dueDate":"2026-12-18","monthKey":"2026-12"},
-      {"itemId":"xls-5-m0","batchId":"xls-batch-5","desc":"Amazon - Vinicius","comment":"Ref. Vinicius","expenseType":"variavel","bank":"Bradesco","method":"Credito","totalAmount":30.0,"installments":1,"installmentNumber":1,"amount":30.0,"purchaseDate":"2026-12-05","dueDate":"2026-12-18","monthKey":"2026-12"},
-      {"itemId":"xls-6-m0","batchId":"xls-batch-6","desc":"simple plan","comment":"Pix para Fabricia","expenseType":"variavel","bank":"Nubank","method":"Pix","totalAmount":206.8,"installments":3,"installmentNumber":3,"amount":206.8,"purchaseDate":"2026-12-05","dueDate":"2026-12-01","monthKey":"2026-12"},
-      {"itemId":"xls-7-m0","batchId":"xls-batch-7","desc":"Coworking","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":167.0,"installments":1,"installmentNumber":1,"amount":167.0,"purchaseDate":"2026-12-05","dueDate":"2026-12-01","monthKey":"2026-12"},
-      {"itemId":"xls-8-m0","batchId":"xls-batch-8","desc":"Oxxo","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":51.25,"installments":1,"installmentNumber":1,"amount":51.25,"purchaseDate":"2026-12-05","dueDate":"2026-12-01","monthKey":"2026-12"},
-      {"itemId":"xls-9-m0","batchId":"xls-batch-9","desc":"Dia","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":7.87,"installments":1,"installmentNumber":1,"amount":7.87,"purchaseDate":"2026-12-05","dueDate":"2026-12-01","monthKey":"2026-12"},
-      {"itemId":"xls-10-m0","batchId":"xls-batch-10","desc":"padaria","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":18.65,"installments":1,"installmentNumber":1,"amount":18.65,"purchaseDate":"2026-12-05","dueDate":"2026-12-01","monthKey":"2026-12"},
-      {"itemId":"xls-11-m0","batchId":"xls-batch-11","desc":"Perfumria","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":109.42,"installments":1,"installmentNumber":1,"amount":109.42,"purchaseDate":"2026-12-05","dueDate":"2026-12-01","monthKey":"2026-12"},
-      {"itemId":"xls-12-m0","batchId":"xls-batch-12","desc":"yemanjá","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":22.89,"installments":1,"installmentNumber":1,"amount":22.89,"purchaseDate":"2026-12-05","dueDate":"2026-12-01","monthKey":"2026-12"},
-      {"itemId":"xls-13-m0","batchId":"xls-batch-13","desc":"vela","comment":"","expenseType":"variavel","bank":"Itau","method":"Credito","totalAmount":167.0,"installments":1,"installmentNumber":1,"amount":79.0,"purchaseDate":"2026-12-05","dueDate":"2026-12-15","monthKey":"2026-12"},
-      {"itemId":"xls-14-m0","batchId":"xls-batch-14","desc":"airbnb","comment":"Pix para Vinicius","expenseType":"variavel","bank":"Nubank","method":"Pix","totalAmount":460.0,"installments":1,"installmentNumber":1,"amount":460.0,"purchaseDate":"2026-12-05","dueDate":"2026-12-01","monthKey":"2026-12"},
-      {"itemId":"xls-15-m0","batchId":"xls-batch-15","desc":"Daiso","comment":"","expenseType":"variavel","bank":"Itau","method":"Credito","totalAmount":26.98,"installments":1,"installmentNumber":1,"amount":26.98,"purchaseDate":"2026-12-05","dueDate":"2026-12-15","monthKey":"2026-12"},
-      {"itemId":"xls-16-m0","batchId":"xls-batch-16","desc":"Mercado","comment":"","expenseType":"variavel","bank":"Itau","method":"Credito","totalAmount":49.86,"installments":1,"installmentNumber":1,"amount":49.86,"purchaseDate":"2026-12-05","dueDate":"2026-12-15","monthKey":"2026-12"},
-      {"itemId":"xls-17-m0","batchId":"xls-batch-17","desc":"sushi","comment":"","expenseType":"variavel","bank":"Itau","method":"Credito","totalAmount":232.21,"installments":1,"installmentNumber":1,"amount":232.21,"purchaseDate":"2026-12-05","dueDate":"2026-12-15","monthKey":"2026-12"},
-      {"itemId":"xls-18-m0","batchId":"xls-batch-18","desc":"cartão de onibus","comment":"","expenseType":"variavel","bank":"Itau","method":"Credito","totalAmount":30.0,"installments":1,"installmentNumber":1,"amount":30.0,"purchaseDate":"2026-12-05","dueDate":"2026-12-15","monthKey":"2026-12"},
-      {"itemId":"xls-19-m0","batchId":"xls-batch-19","desc":"mercado","comment":"","expenseType":"variavel","bank":"Itau","method":"Credito","totalAmount":68.07,"installments":1,"installmentNumber":1,"amount":68.07,"purchaseDate":"2026-12-05","dueDate":"2026-12-15","monthKey":"2026-12"},
-      {"itemId":"xls-20-m0","batchId":"xls-batch-20","desc":"amazon","comment":"","expenseType":"variavel","bank":"Itau","method":"Credito","totalAmount":29.83,"installments":1,"installmentNumber":1,"amount":29.83,"purchaseDate":"2026-12-05","dueDate":"2026-12-15","monthKey":"2026-12"},
-      {"itemId":"xls-21-m0","batchId":"xls-batch-21","desc":"mercado livre","comment":"","expenseType":"variavel","bank":"Itau","method":"Credito","totalAmount":113.99,"installments":1,"installmentNumber":1,"amount":113.99,"purchaseDate":"2026-12-05","dueDate":"2026-12-15","monthKey":"2026-12"},
-      {"itemId":"xls-22-m0","batchId":"xls-batch-22","desc":"Farmacia","comment":"","expenseType":"variavel","bank":"Itau","method":"Credito","totalAmount":61.16,"installments":1,"installmentNumber":1,"amount":61.16,"purchaseDate":"2026-12-05","dueDate":"2026-12-15","monthKey":"2026-12"},
-      {"itemId":"xls-23-m0","batchId":"xls-batch-23","desc":"copo","comment":"","expenseType":"variavel","bank":"Itau","method":"Credito","totalAmount":99.8,"installments":2,"installmentNumber":1,"amount":49.9,"purchaseDate":"2026-12-05","dueDate":"2026-12-15","monthKey":"2026-12"},
-      {"itemId":"xls-23-m1","batchId":"xls-batch-23","desc":"copo","comment":"","expenseType":"variavel","bank":"Itau","method":"Credito","totalAmount":99.8,"installments":2,"installmentNumber":2,"amount":49.9,"purchaseDate":"2027-01-05","dueDate":"2027-01-15","monthKey":"2027-01"},
-      {"itemId":"xls-24-m0","batchId":"xls-batch-24","desc":"Dentista","comment":"","expenseType":"variavel","bank":"Itau","method":"Credito","totalAmount":822.3,"installments":2,"installmentNumber":1,"amount":411.15,"purchaseDate":"2026-12-05","dueDate":"2026-12-15","monthKey":"2026-12"},
-      {"itemId":"xls-24-m1","batchId":"xls-batch-24","desc":"Dentista","comment":"","expenseType":"variavel","bank":"Itau","method":"Credito","totalAmount":822.3,"installments":2,"installmentNumber":2,"amount":411.15,"purchaseDate":"2027-01-05","dueDate":"2027-01-15","monthKey":"2027-01"},
-      {"itemId":"xls-25-m0","batchId":"xls-batch-25","desc":"Amazon","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":101.08,"installments":7,"installmentNumber":6,"amount":50.54,"purchaseDate":"2026-12-05","dueDate":"2026-12-01","monthKey":"2026-12"},
-      {"itemId":"xls-25-m1","batchId":"xls-batch-25","desc":"Amazon","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":101.08,"installments":7,"installmentNumber":7,"amount":50.54,"purchaseDate":"2027-01-05","dueDate":"2027-01-01","monthKey":"2027-01"},
-      {"itemId":"xls-26-m0","batchId":"xls-batch-26","desc":"renner","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":322.68,"installments":5,"installmentNumber":3,"amount":107.56,"purchaseDate":"2026-12-05","dueDate":"2026-12-01","monthKey":"2026-12"},
-      {"itemId":"xls-26-m1","batchId":"xls-batch-26","desc":"renner","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":322.68,"installments":5,"installmentNumber":4,"amount":107.56,"purchaseDate":"2027-01-05","dueDate":"2027-01-01","monthKey":"2027-01"},
-      {"itemId":"xls-26-m2","batchId":"xls-batch-26","desc":"renner","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":322.68,"installments":5,"installmentNumber":5,"amount":107.56,"purchaseDate":"2027-02-05","dueDate":"2027-02-01","monthKey":"2027-02"},
-      {"itemId":"xls-27-m0","batchId":"xls-batch-27","desc":"amazon","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":213.5,"installments":6,"installmentNumber":2,"amount":42.7,"purchaseDate":"2026-12-05","dueDate":"2026-12-01","monthKey":"2026-12"},
-      {"itemId":"xls-27-m1","batchId":"xls-batch-27","desc":"amazon","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":213.5,"installments":6,"installmentNumber":3,"amount":42.7,"purchaseDate":"2027-01-05","dueDate":"2027-01-01","monthKey":"2027-01"},
-      {"itemId":"xls-27-m2","batchId":"xls-batch-27","desc":"amazon","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":213.5,"installments":6,"installmentNumber":4,"amount":42.7,"purchaseDate":"2027-02-05","dueDate":"2027-02-01","monthKey":"2027-02"},
-      {"itemId":"xls-27-m3","batchId":"xls-batch-27","desc":"amazon","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":213.5,"installments":6,"installmentNumber":5,"amount":42.7,"purchaseDate":"2027-03-05","dueDate":"2027-03-01","monthKey":"2027-03"},
-      {"itemId":"xls-27-m4","batchId":"xls-batch-27","desc":"amazon","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":213.5,"installments":6,"installmentNumber":6,"amount":42.7,"purchaseDate":"2027-04-05","dueDate":"2027-04-01","monthKey":"2027-04"},
-      {"itemId":"xls-28-m0","batchId":"xls-batch-28","desc":"ticket master - pitbull","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":884.16,"installments":8,"installmentNumber":3,"amount":147.36,"purchaseDate":"2026-12-05","dueDate":"2026-12-01","monthKey":"2026-12"},
-      {"itemId":"xls-28-m1","batchId":"xls-batch-28","desc":"ticket master - pitbull","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":884.16,"installments":8,"installmentNumber":4,"amount":147.36,"purchaseDate":"2027-01-05","dueDate":"2027-01-01","monthKey":"2027-01"},
-      {"itemId":"xls-28-m2","batchId":"xls-batch-28","desc":"ticket master - pitbull","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":884.16,"installments":8,"installmentNumber":5,"amount":147.36,"purchaseDate":"2027-02-05","dueDate":"2027-02-01","monthKey":"2027-02"},
-      {"itemId":"xls-28-m3","batchId":"xls-batch-28","desc":"ticket master - pitbull","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":884.16,"installments":8,"installmentNumber":6,"amount":147.36,"purchaseDate":"2027-03-05","dueDate":"2027-03-01","monthKey":"2027-03"},
-      {"itemId":"xls-28-m4","batchId":"xls-batch-28","desc":"ticket master - pitbull","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":884.16,"installments":8,"installmentNumber":7,"amount":147.36,"purchaseDate":"2027-04-05","dueDate":"2027-04-01","monthKey":"2027-04"},
-      {"itemId":"xls-28-m5","batchId":"xls-batch-28","desc":"ticket master - pitbull","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":884.16,"installments":8,"installmentNumber":8,"amount":147.36,"purchaseDate":"2027-05-05","dueDate":"2027-05-01","monthKey":"2027-05"},
-      {"itemId":"xls-29-m0","batchId":"xls-batch-29","desc":"mercado livre","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":427.04,"installments":10,"installmentNumber":3,"amount":53.38,"purchaseDate":"2026-12-05","dueDate":"2026-12-01","monthKey":"2026-12"},
-      {"itemId":"xls-29-m1","batchId":"xls-batch-29","desc":"mercado livre","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":427.04,"installments":10,"installmentNumber":4,"amount":53.38,"purchaseDate":"2027-01-05","dueDate":"2027-01-01","monthKey":"2027-01"},
-      {"itemId":"xls-29-m2","batchId":"xls-batch-29","desc":"mercado livre","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":427.04,"installments":10,"installmentNumber":5,"amount":53.38,"purchaseDate":"2027-02-05","dueDate":"2027-02-01","monthKey":"2027-02"},
-      {"itemId":"xls-29-m3","batchId":"xls-batch-29","desc":"mercado livre","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":427.04,"installments":10,"installmentNumber":6,"amount":53.38,"purchaseDate":"2027-03-05","dueDate":"2027-03-01","monthKey":"2027-03"},
-      {"itemId":"xls-29-m4","batchId":"xls-batch-29","desc":"mercado livre","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":427.04,"installments":10,"installmentNumber":7,"amount":53.38,"purchaseDate":"2027-04-05","dueDate":"2027-04-01","monthKey":"2027-04"},
-      {"itemId":"xls-29-m5","batchId":"xls-batch-29","desc":"mercado livre","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":427.04,"installments":10,"installmentNumber":8,"amount":53.38,"purchaseDate":"2027-05-05","dueDate":"2027-05-01","monthKey":"2027-05"},
-      {"itemId":"xls-29-m6","batchId":"xls-batch-29","desc":"mercado livre","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":427.04,"installments":10,"installmentNumber":9,"amount":53.38,"purchaseDate":"2027-06-05","dueDate":"2027-06-01","monthKey":"2027-06"},
-      {"itemId":"xls-29-m7","batchId":"xls-batch-29","desc":"mercado livre","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":427.04,"installments":10,"installmentNumber":10,"amount":53.38,"purchaseDate":"2027-07-05","dueDate":"2027-07-01","monthKey":"2027-07"},
-      {"itemId":"xls-30-m0","batchId":"xls-batch-30","desc":"curso","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":327.6,"installments":10,"installmentNumber":2,"amount":36.4,"purchaseDate":"2026-12-05","dueDate":"2026-12-01","monthKey":"2026-12"},
-      {"itemId":"xls-30-m1","batchId":"xls-batch-30","desc":"curso","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":327.6,"installments":10,"installmentNumber":3,"amount":36.4,"purchaseDate":"2027-01-05","dueDate":"2027-01-01","monthKey":"2027-01"},
-      {"itemId":"xls-30-m2","batchId":"xls-batch-30","desc":"curso","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":327.6,"installments":10,"installmentNumber":4,"amount":36.4,"purchaseDate":"2027-02-05","dueDate":"2027-02-01","monthKey":"2027-02"},
-      {"itemId":"xls-30-m3","batchId":"xls-batch-30","desc":"curso","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":327.6,"installments":10,"installmentNumber":5,"amount":36.4,"purchaseDate":"2027-03-05","dueDate":"2027-03-01","monthKey":"2027-03"},
-      {"itemId":"xls-30-m4","batchId":"xls-batch-30","desc":"curso","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":327.6,"installments":10,"installmentNumber":6,"amount":36.4,"purchaseDate":"2027-04-05","dueDate":"2027-04-01","monthKey":"2027-04"},
-      {"itemId":"xls-30-m5","batchId":"xls-batch-30","desc":"curso","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":327.6,"installments":10,"installmentNumber":7,"amount":36.4,"purchaseDate":"2027-05-05","dueDate":"2027-05-01","monthKey":"2027-05"},
-      {"itemId":"xls-30-m6","batchId":"xls-batch-30","desc":"curso","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":327.6,"installments":10,"installmentNumber":8,"amount":36.4,"purchaseDate":"2027-06-05","dueDate":"2027-06-01","monthKey":"2027-06"},
-      {"itemId":"xls-30-m7","batchId":"xls-batch-30","desc":"curso","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":327.6,"installments":10,"installmentNumber":9,"amount":36.4,"purchaseDate":"2027-07-05","dueDate":"2027-07-01","monthKey":"2027-07"},
-      {"itemId":"xls-30-m8","batchId":"xls-batch-30","desc":"curso","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":327.6,"installments":10,"installmentNumber":10,"amount":36.4,"purchaseDate":"2027-08-05","dueDate":"2027-08-01","monthKey":"2027-08"},
-      {"itemId":"xls-31-m0","batchId":"xls-batch-31","desc":"Curso","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":330.0,"installments":12,"installmentNumber":2,"amount":30.0,"purchaseDate":"2026-12-05","dueDate":"2026-12-01","monthKey":"2026-12"},
-      {"itemId":"xls-31-m1","batchId":"xls-batch-31","desc":"Curso","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":330.0,"installments":12,"installmentNumber":3,"amount":30.0,"purchaseDate":"2027-01-05","dueDate":"2027-01-01","monthKey":"2027-01"},
-      {"itemId":"xls-31-m2","batchId":"xls-batch-31","desc":"Curso","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":330.0,"installments":12,"installmentNumber":4,"amount":30.0,"purchaseDate":"2027-02-05","dueDate":"2027-02-01","monthKey":"2027-02"},
-      {"itemId":"xls-31-m3","batchId":"xls-batch-31","desc":"Curso","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":330.0,"installments":12,"installmentNumber":5,"amount":30.0,"purchaseDate":"2027-03-05","dueDate":"2027-03-01","monthKey":"2027-03"},
-      {"itemId":"xls-31-m4","batchId":"xls-batch-31","desc":"Curso","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":330.0,"installments":12,"installmentNumber":6,"amount":30.0,"purchaseDate":"2027-04-05","dueDate":"2027-04-01","monthKey":"2027-04"},
-      {"itemId":"xls-31-m5","batchId":"xls-batch-31","desc":"Curso","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":330.0,"installments":12,"installmentNumber":7,"amount":30.0,"purchaseDate":"2027-05-05","dueDate":"2027-05-01","monthKey":"2027-05"},
-      {"itemId":"xls-31-m6","batchId":"xls-batch-31","desc":"Curso","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":330.0,"installments":12,"installmentNumber":8,"amount":30.0,"purchaseDate":"2027-06-05","dueDate":"2027-06-01","monthKey":"2027-06"},
-      {"itemId":"xls-31-m7","batchId":"xls-batch-31","desc":"Curso","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":330.0,"installments":12,"installmentNumber":9,"amount":30.0,"purchaseDate":"2027-07-05","dueDate":"2027-07-01","monthKey":"2027-07"},
-      {"itemId":"xls-31-m8","batchId":"xls-batch-31","desc":"Curso","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":330.0,"installments":12,"installmentNumber":10,"amount":30.0,"purchaseDate":"2027-08-05","dueDate":"2027-08-01","monthKey":"2027-08"},
-      {"itemId":"xls-31-m9","batchId":"xls-batch-31","desc":"Curso","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":330.0,"installments":12,"installmentNumber":11,"amount":30.0,"purchaseDate":"2027-09-05","dueDate":"2027-09-01","monthKey":"2027-09"},
-      {"itemId":"xls-31-m10","batchId":"xls-batch-31","desc":"Curso","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":330.0,"installments":12,"installmentNumber":12,"amount":30.0,"purchaseDate":"2027-10-05","dueDate":"2027-10-01","monthKey":"2027-10"},
-      {"itemId":"xls-32-m0","batchId":"xls-batch-32","desc":"curso","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":198.0,"installments":12,"installmentNumber":2,"amount":18.0,"purchaseDate":"2026-12-05","dueDate":"2026-12-01","monthKey":"2026-12"},
-      {"itemId":"xls-32-m1","batchId":"xls-batch-32","desc":"curso","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":198.0,"installments":12,"installmentNumber":3,"amount":18.0,"purchaseDate":"2027-01-05","dueDate":"2027-01-01","monthKey":"2027-01"},
-      {"itemId":"xls-32-m2","batchId":"xls-batch-32","desc":"curso","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":198.0,"installments":12,"installmentNumber":4,"amount":18.0,"purchaseDate":"2027-02-05","dueDate":"2027-02-01","monthKey":"2027-02"},
-      {"itemId":"xls-32-m3","batchId":"xls-batch-32","desc":"curso","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":198.0,"installments":12,"installmentNumber":5,"amount":18.0,"purchaseDate":"2027-03-05","dueDate":"2027-03-01","monthKey":"2027-03"},
-      {"itemId":"xls-32-m4","batchId":"xls-batch-32","desc":"curso","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":198.0,"installments":12,"installmentNumber":6,"amount":18.0,"purchaseDate":"2027-04-05","dueDate":"2027-04-01","monthKey":"2027-04"},
-      {"itemId":"xls-32-m5","batchId":"xls-batch-32","desc":"curso","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":198.0,"installments":12,"installmentNumber":7,"amount":18.0,"purchaseDate":"2027-05-05","dueDate":"2027-05-01","monthKey":"2027-05"},
-      {"itemId":"xls-32-m6","batchId":"xls-batch-32","desc":"curso","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":198.0,"installments":12,"installmentNumber":8,"amount":18.0,"purchaseDate":"2027-06-05","dueDate":"2027-06-01","monthKey":"2027-06"},
-      {"itemId":"xls-32-m7","batchId":"xls-batch-32","desc":"curso","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":198.0,"installments":12,"installmentNumber":9,"amount":18.0,"purchaseDate":"2027-07-05","dueDate":"2027-07-01","monthKey":"2027-07"},
-      {"itemId":"xls-32-m8","batchId":"xls-batch-32","desc":"curso","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":198.0,"installments":12,"installmentNumber":10,"amount":18.0,"purchaseDate":"2027-08-05","dueDate":"2027-08-01","monthKey":"2027-08"},
-      {"itemId":"xls-32-m9","batchId":"xls-batch-32","desc":"curso","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":198.0,"installments":12,"installmentNumber":11,"amount":18.0,"purchaseDate":"2027-09-05","dueDate":"2027-09-01","monthKey":"2027-09"},
-      {"itemId":"xls-32-m10","batchId":"xls-batch-32","desc":"curso","comment":"","expenseType":"variavel","bank":"Nubank","method":"Credito","totalAmount":198.0,"installments":12,"installmentNumber":12,"amount":18.0,"purchaseDate":"2027-10-05","dueDate":"2027-10-01","monthKey":"2027-10"},
-      {"itemId":"xls-33-m0","batchId":"xls-batch-33","desc":"Plano celular","comment":"","expenseType":"fixo","bank":"Boleto","method":"Boleto","totalAmount":1100.0,"installments":1,"installmentNumber":1,"amount":100.0,"purchaseDate":"2026-12-05","dueDate":"2026-12-10","monthKey":"2026-12"},
-      {"itemId":"xls-33-m1","batchId":"xls-batch-33","desc":"Plano celular","comment":"","expenseType":"fixo","bank":"Boleto","method":"Boleto","totalAmount":1100.0,"installments":1,"installmentNumber":1,"amount":100.0,"purchaseDate":"2027-01-05","dueDate":"2027-01-10","monthKey":"2027-01"},
-      {"itemId":"xls-33-m2","batchId":"xls-batch-33","desc":"Plano celular","comment":"","expenseType":"fixo","bank":"Boleto","method":"Boleto","totalAmount":1100.0,"installments":1,"installmentNumber":1,"amount":100.0,"purchaseDate":"2027-02-05","dueDate":"2027-02-10","monthKey":"2027-02"},
-      {"itemId":"xls-33-m3","batchId":"xls-batch-33","desc":"Plano celular","comment":"","expenseType":"fixo","bank":"Boleto","method":"Boleto","totalAmount":1100.0,"installments":1,"installmentNumber":1,"amount":100.0,"purchaseDate":"2027-03-05","dueDate":"2027-03-10","monthKey":"2027-03"},
-      {"itemId":"xls-33-m4","batchId":"xls-batch-33","desc":"Plano celular","comment":"","expenseType":"fixo","bank":"Boleto","method":"Boleto","totalAmount":1100.0,"installments":1,"installmentNumber":1,"amount":100.0,"purchaseDate":"2027-04-05","dueDate":"2027-04-10","monthKey":"2027-04"},
-      {"itemId":"xls-33-m5","batchId":"xls-batch-33","desc":"Plano celular","comment":"","expenseType":"fixo","bank":"Boleto","method":"Boleto","totalAmount":1100.0,"installments":1,"installmentNumber":1,"amount":100.0,"purchaseDate":"2027-05-05","dueDate":"2027-05-10","monthKey":"2027-05"},
-      {"itemId":"xls-33-m6","batchId":"xls-batch-33","desc":"Plano celular","comment":"","expenseType":"fixo","bank":"Boleto","method":"Boleto","totalAmount":1100.0,"installments":1,"installmentNumber":1,"amount":100.0,"purchaseDate":"2027-06-05","dueDate":"2027-06-10","monthKey":"2027-06"},
-      {"itemId":"xls-33-m7","batchId":"xls-batch-33","desc":"Plano celular","comment":"","expenseType":"fixo","bank":"Boleto","method":"Boleto","totalAmount":1100.0,"installments":1,"installmentNumber":1,"amount":100.0,"purchaseDate":"2027-07-05","dueDate":"2027-07-10","monthKey":"2027-07"},
-      {"itemId":"xls-33-m8","batchId":"xls-batch-33","desc":"Plano celular","comment":"","expenseType":"fixo","bank":"Boleto","method":"Boleto","totalAmount":1100.0,"installments":1,"installmentNumber":1,"amount":100.0,"purchaseDate":"2027-08-05","dueDate":"2027-08-10","monthKey":"2027-08"},
-      {"itemId":"xls-33-m9","batchId":"xls-batch-33","desc":"Plano celular","comment":"","expenseType":"fixo","bank":"Boleto","method":"Boleto","totalAmount":1100.0,"installments":1,"installmentNumber":1,"amount":100.0,"purchaseDate":"2027-09-05","dueDate":"2027-09-10","monthKey":"2027-09"},
-      {"itemId":"xls-33-m10","batchId":"xls-batch-33","desc":"Plano celular","comment":"","expenseType":"fixo","bank":"Boleto","method":"Boleto","totalAmount":1100.0,"installments":1,"installmentNumber":1,"amount":100.0,"purchaseDate":"2027-10-05","dueDate":"2027-10-10","monthKey":"2027-10"},
-      {"itemId":"xls-34-m0","batchId":"xls-batch-34","desc":"Plano gato","comment":"","expenseType":"fixo","bank":"Nubank","method":"Credito","totalAmount":990.0,"installments":1,"installmentNumber":1,"amount":90.0,"purchaseDate":"2026-12-05","dueDate":"2026-12-01","monthKey":"2026-12"},
-      {"itemId":"xls-34-m1","batchId":"xls-batch-34","desc":"Plano gato","comment":"","expenseType":"fixo","bank":"Nubank","method":"Credito","totalAmount":990.0,"installments":1,"installmentNumber":1,"amount":90.0,"purchaseDate":"2027-01-05","dueDate":"2027-01-01","monthKey":"2027-01"},
-      {"itemId":"xls-34-m2","batchId":"xls-batch-34","desc":"Plano gato","comment":"","expenseType":"fixo","bank":"Nubank","method":"Credito","totalAmount":990.0,"installments":1,"installmentNumber":1,"amount":90.0,"purchaseDate":"2027-02-05","dueDate":"2027-02-01","monthKey":"2027-02"},
-      {"itemId":"xls-34-m3","batchId":"xls-batch-34","desc":"Plano gato","comment":"","expenseType":"fixo","bank":"Nubank","method":"Credito","totalAmount":990.0,"installments":1,"installmentNumber":1,"amount":90.0,"purchaseDate":"2027-03-05","dueDate":"2027-03-01","monthKey":"2027-03"},
-      {"itemId":"xls-34-m4","batchId":"xls-batch-34","desc":"Plano gato","comment":"","expenseType":"fixo","bank":"Nubank","method":"Credito","totalAmount":990.0,"installments":1,"installmentNumber":1,"amount":90.0,"purchaseDate":"2027-04-05","dueDate":"2027-04-01","monthKey":"2027-04"},
-      {"itemId":"xls-34-m5","batchId":"xls-batch-34","desc":"Plano gato","comment":"","expenseType":"fixo","bank":"Nubank","method":"Credito","totalAmount":990.0,"installments":1,"installmentNumber":1,"amount":90.0,"purchaseDate":"2027-05-05","dueDate":"2027-05-01","monthKey":"2027-05"},
-      {"itemId":"xls-34-m6","batchId":"xls-batch-34","desc":"Plano gato","comment":"","expenseType":"fixo","bank":"Nubank","method":"Credito","totalAmount":990.0,"installments":1,"installmentNumber":1,"amount":90.0,"purchaseDate":"2027-06-05","dueDate":"2027-06-01","monthKey":"2027-06"},
-      {"itemId":"xls-34-m7","batchId":"xls-batch-34","desc":"Plano gato","comment":"","expenseType":"fixo","bank":"Nubank","method":"Credito","totalAmount":990.0,"installments":1,"installmentNumber":1,"amount":90.0,"purchaseDate":"2027-07-05","dueDate":"2027-07-01","monthKey":"2027-07"},
-      {"itemId":"xls-34-m8","batchId":"xls-batch-34","desc":"Plano gato","comment":"","expenseType":"fixo","bank":"Nubank","method":"Credito","totalAmount":990.0,"installments":1,"installmentNumber":1,"amount":90.0,"purchaseDate":"2027-08-05","dueDate":"2027-08-01","monthKey":"2027-08"},
-      {"itemId":"xls-34-m9","batchId":"xls-batch-34","desc":"Plano gato","comment":"","expenseType":"fixo","bank":"Nubank","method":"Credito","totalAmount":990.0,"installments":1,"installmentNumber":1,"amount":90.0,"purchaseDate":"2027-09-05","dueDate":"2027-09-01","monthKey":"2027-09"},
-      {"itemId":"xls-34-m10","batchId":"xls-batch-34","desc":"Plano gato","comment":"","expenseType":"fixo","bank":"Nubank","method":"Credito","totalAmount":990.0,"installments":1,"installmentNumber":1,"amount":90.0,"purchaseDate":"2027-10-05","dueDate":"2027-10-01","monthKey":"2027-10"},
-      {"itemId":"xls-35-m0","batchId":"xls-batch-35","desc":"MBA FAAP","comment":"","expenseType":"fixo","bank":"Itau","method":"Credito","totalAmount":2029.83,"installments":1,"installmentNumber":1,"amount":184.53,"purchaseDate":"2026-12-05","dueDate":"2026-12-15","monthKey":"2026-12"},
-      {"itemId":"xls-35-m1","batchId":"xls-batch-35","desc":"MBA FAAP","comment":"","expenseType":"fixo","bank":"Itau","method":"Credito","totalAmount":2029.83,"installments":1,"installmentNumber":1,"amount":184.53,"purchaseDate":"2027-01-05","dueDate":"2027-01-
+    const INITIAL_XLS_ITEMS = [{"itemId": "xls-0-m0", "batchId": "xls-batch-0", "desc": "Amazon", "comment": "", "expenseType": "variavel", "bank": "Bradesco", "method": "Credito", "totalAmount": 35.2, "installments": 5, "installmentNumber": 5, "amount": 35.2, "purchaseDate": "2026-12-05", "dueDate": "2026-12-18", "monthKey": "2026-12"}, {"itemId": "xls-1-m0", "batchId": "xls-batch-1", "desc": "Farmacia", "comment": "", "expenseType": "variavel", "bank": "Bradesco", "method": "Credito", "totalAmount": 74.98, "installments": 2, "installmentNumber": 2, "amount": 74.98, "purchaseDate": "2026-12-05", "dueDate": "2026-12-18", "monthKey": "2026-12"}, {"itemId": "xls-2-m0", "batchId": "xls-batch-2", "desc": "Uber", "comment": "", "expenseType": "variavel", "bank": "Bradesco", "method": "Credito", "totalAmount": 29.96, "installments": 1, "installmentNumber": 1, "amount": 29.96, "purchaseDate": "2026-12-05", "dueDate": "2026-12-18", "monthKey": "2026-12"}, {"itemId": "xls-3-m0", "batchId": "xls-batch-3", "desc": "Uber", "comment": "", "expenseType": "variavel", "bank": "Bradesco", "method": "Credito", "totalAmount": 27.96, "installments": 1, "installmentNumber": 1, "amount": 27.96, "purchaseDate": "2026-12-05", "dueDate": "2026-12-18", "monthKey": "2026-12"}, {"itemId": "xls-4-m0", "batchId": "xls-batch-4", "desc": "Uber", "comment": "", "expenseType": "variavel", "bank": "Bradesco", "method": "Credito", "totalAmount": 16.95, "installments": 1, "installmentNumber": 1, "amount": 16.95, "purchaseDate": "2026-12-05", "dueDate": "2026-12-18", "monthKey": "2026-12"}, {"itemId": "xls-5-m0", "batchId": "xls-batch-5", "desc": "Amazon - Vinicius", "comment": "Ref. Vinicius", "expenseType": "variavel", "bank": "Bradesco", "method": "Credito", "totalAmount": 30.0, "installments": 1, "installmentNumber": 1, "amount": 30.0, "purchaseDate": "2026-12-05", "dueDate": "2026-12-18", "monthKey": "2026-12"}, {"itemId": "xls-6-m0", "batchId": "xls-batch-6", "desc": "simple plan", "comment": "Pix para Fabricia", "expenseType": "variavel", "bank": "Nubank", "method": "Pix", "totalAmount": 206.8, "installments": 3, "installmentNumber": 3, "amount": 206.8, "purchaseDate": "2026-12-05", "dueDate": "2026-12-01", "monthKey": "2026-12"}, {"itemId": "xls-7-m0", "batchId": "xls-batch-7", "desc": "Coworking", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 167.0, "installments": 1, "installmentNumber": 1, "amount": 167.0, "purchaseDate": "2026-12-05", "dueDate": "2026-12-01", "monthKey": "2026-12"}, {"itemId": "xls-8-m0", "batchId": "xls-batch-8", "desc": "Oxxo", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 51.25, "installments": 1, "installmentNumber": 1, "amount": 51.25, "purchaseDate": "2026-12-05", "dueDate": "2026-12-01", "monthKey": "2026-12"}, {"itemId": "xls-9-m0", "batchId": "xls-batch-9", "desc": "Dia", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 7.87, "installments": 1, "installmentNumber": 1, "amount": 7.87, "purchaseDate": "2026-12-05", "dueDate": "2026-12-01", "monthKey": "2026-12"}, {"itemId": "xls-10-m0", "batchId": "xls-batch-10", "desc": "padaria", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 18.65, "installments": 1, "installmentNumber": 1, "amount": 18.65, "purchaseDate": "2026-12-05", "dueDate": "2026-12-01", "monthKey": "2026-12"}, {"itemId": "xls-11-m0", "batchId": "xls-batch-11", "desc": "Perfumria", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 109.42, "installments": 1, "installmentNumber": 1, "amount": 109.42, "purchaseDate": "2026-12-05", "dueDate": "2026-12-01", "monthKey": "2026-12"}, {"itemId": "xls-12-m0", "batchId": "xls-batch-12", "desc": "yemanjá", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 22.89, "installments": 1, "installmentNumber": 1, "amount": 22.89, "purchaseDate": "2026-12-05", "dueDate": "2026-12-01", "monthKey": "2026-12"}, {"itemId": "xls-13-m0", "batchId": "xls-batch-13", "desc": "vela", "comment": "", "expenseType": "variavel", "bank": "Itau", "method": "Credito", "totalAmount": 167.0, "installments": 1, "installmentNumber": 1, "amount": 79.0, "purchaseDate": "2026-12-05", "dueDate": "2026-12-15", "monthKey": "2026-12"}, {"itemId": "xls-14-m0", "batchId": "xls-batch-14", "desc": "airbnb", "comment": "Pix para Vinicius", "expenseType": "variavel", "bank": "Nubank", "method": "Pix", "totalAmount": 460.0, "installments": 1, "installmentNumber": 1, "amount": 460.0, "purchaseDate": "2026-12-05", "dueDate": "2026-12-01", "monthKey": "2026-12"}, {"itemId": "xls-15-m0", "batchId": "xls-batch-15", "desc": "Daiso", "comment": "", "expenseType": "variavel", "bank": "Itau", "method": "Credito", "totalAmount": 26.98, "installments": 1, "installmentNumber": 1, "amount": 26.98, "purchaseDate": "2026-12-05", "dueDate": "2026-12-15", "monthKey": "2026-12"}, {"itemId": "xls-16-m0", "batchId": "xls-batch-16", "desc": "Mercado", "comment": "", "expenseType": "variavel", "bank": "Itau", "method": "Credito", "totalAmount": 49.86, "installments": 1, "installmentNumber": 1, "amount": 49.86, "purchaseDate": "2026-12-05", "dueDate": "2026-12-15", "monthKey": "2026-12"}, {"itemId": "xls-17-m0", "batchId": "xls-batch-17", "desc": "sushi", "comment": "", "expenseType": "variavel", "bank": "Itau", "method": "Credito", "totalAmount": 232.21, "installments": 1, "installmentNumber": 1, "amount": 232.21, "purchaseDate": "2026-12-05", "dueDate": "2026-12-15", "monthKey": "2026-12"}, {"itemId": "xls-18-m0", "batchId": "xls-batch-18", "desc": "cartão de onibus", "comment": "", "expenseType": "variavel", "bank": "Itau", "method": "Credito", "totalAmount": 30.0, "installments": 1, "installmentNumber": 1, "amount": 30.0, "purchaseDate": "2026-12-05", "dueDate": "2026-12-15", "monthKey": "2026-12"}, {"itemId": "xls-19-m0", "batchId": "xls-batch-19", "desc": "mercado", "comment": "", "expenseType": "variavel", "bank": "Itau", "method": "Credito", "totalAmount": 68.07, "installments": 1, "installmentNumber": 1, "amount": 68.07, "purchaseDate": "2026-12-05", "dueDate": "2026-12-15", "monthKey": "2026-12"}, {"itemId": "xls-20-m0", "batchId": "xls-batch-20", "desc": "amazon", "comment": "", "expenseType": "variavel", "bank": "Itau", "method": "Credito", "totalAmount": 29.83, "installments": 1, "installmentNumber": 1, "amount": 29.83, "purchaseDate": "2026-12-05", "dueDate": "2026-12-15", "monthKey": "2026-12"}, {"itemId": "xls-21-m0", "batchId": "xls-batch-21", "desc": "mercado livre", "comment": "", "expenseType": "variavel", "bank": "Itau", "method": "Credito", "totalAmount": 113.99, "installments": 1, "installmentNumber": 1, "amount": 113.99, "purchaseDate": "2026-12-05", "dueDate": "2026-12-15", "monthKey": "2026-12"}, {"itemId": "xls-22-m0", "batchId": "xls-batch-22", "desc": "Farmacia", "comment": "", "expenseType": "variavel", "bank": "Itau", "method": "Credito", "totalAmount": 61.16, "installments": 1, "installmentNumber": 1, "amount": 61.16, "purchaseDate": "2026-12-05", "dueDate": "2026-12-15", "monthKey": "2026-12"}, {"itemId": "xls-23-m0", "batchId": "xls-batch-23", "desc": "copo", "comment": "", "expenseType": "variavel", "bank": "Itau", "method": "Credito", "totalAmount": 99.8, "installments": 2, "installmentNumber": 1, "amount": 49.9, "purchaseDate": "2026-12-05", "dueDate": "2026-12-15", "monthKey": "2026-12"}, {"itemId": "xls-23-m1", "batchId": "xls-batch-23", "desc": "copo", "comment": "", "expenseType": "variavel", "bank": "Itau", "method": "Credito", "totalAmount": 99.8, "installments": 2, "installmentNumber": 2, "amount": 49.9, "purchaseDate": "2027-01-05", "dueDate": "2027-01-15", "monthKey": "2027-01"}, {"itemId": "xls-24-m0", "batchId": "xls-batch-24", "desc": "Dentista", "comment": "", "expenseType": "variavel", "bank": "Itau", "method": "Credito", "totalAmount": 822.3, "installments": 2, "installmentNumber": 1, "amount": 411.15, "purchaseDate": "2026-12-05", "dueDate": "2026-12-15", "monthKey": "2026-12"}, {"itemId": "xls-24-m1", "batchId": "xls-batch-24", "desc": "Dentista", "comment": "", "expenseType": "variavel", "bank": "Itau", "method": "Credito", "totalAmount": 822.3, "installments": 2, "installmentNumber": 2, "amount": 411.15, "purchaseDate": "2027-01-05", "dueDate": "2027-01-15", "monthKey": "2027-01"}, {"itemId": "xls-25-m0", "batchId": "xls-batch-25", "desc": "Amazon", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 101.08, "installments": 7, "installmentNumber": 6, "amount": 50.54, "purchaseDate": "2026-12-05", "dueDate": "2026-12-01", "monthKey": "2026-12"}, {"itemId": "xls-25-m1", "batchId": "xls-batch-25", "desc": "Amazon", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 101.08, "installments": 7, "installmentNumber": 7, "amount": 50.54, "purchaseDate": "2027-01-05", "dueDate": "2027-01-01", "monthKey": "2027-01"}, {"itemId": "xls-26-m0", "batchId": "xls-batch-26", "desc": "renner", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 322.68, "installments": 5, "installmentNumber": 3, "amount": 107.56, "purchaseDate": "2026-12-05", "dueDate": "2026-12-01", "monthKey": "2026-12"}, {"itemId": "xls-26-m1", "batchId": "xls-batch-26", "desc": "renner", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 322.68, "installments": 5, "installmentNumber": 4, "amount": 107.56, "purchaseDate": "2027-01-05", "dueDate": "2027-01-01", "monthKey": "2027-01"}, {"itemId": "xls-26-m2", "batchId": "xls-batch-26", "desc": "renner", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 322.68, "installments": 5, "installmentNumber": 5, "amount": 107.56, "purchaseDate": "2027-02-05", "dueDate": "2027-02-01", "monthKey": "2027-02"}, {"itemId": "xls-27-m0", "batchId": "xls-batch-27", "desc": "amazon", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 213.5, "installments": 6, "installmentNumber": 2, "amount": 42.7, "purchaseDate": "2026-12-05", "dueDate": "2026-12-01", "monthKey": "2026-12"}, {"itemId": "xls-27-m1", "batchId": "xls-batch-27", "desc": "amazon", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 213.5, "installments": 6, "installmentNumber": 3, "amount": 42.7, "purchaseDate": "2027-01-05", "dueDate": "2027-01-01", "monthKey": "2027-01"}, {"itemId": "xls-27-m2", "batchId": "xls-batch-27", "desc": "amazon", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 213.5, "installments": 6, "installmentNumber": 4, "amount": 42.7, "purchaseDate": "2027-02-05", "dueDate": "2027-02-01", "monthKey": "2027-02"}, {"itemId": "xls-27-m3", "batchId": "xls-batch-27", "desc": "amazon", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 213.5, "installments": 6, "installmentNumber": 5, "amount": 42.7, "purchaseDate": "2027-03-05", "dueDate": "2027-03-01", "monthKey": "2027-03"}, {"itemId": "xls-27-m4", "batchId": "xls-batch-27", "desc": "amazon", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 213.5, "installments": 6, "installmentNumber": 6, "amount": 42.7, "purchaseDate": "2027-04-05", "dueDate": "2027-04-01", "monthKey": "2027-04"}, {"itemId": "xls-28-m0", "batchId": "xls-batch-28", "desc": "ticket master - pitbull", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 884.16, "installments": 8, "installmentNumber": 3, "amount": 147.36, "purchaseDate": "2026-12-05", "dueDate": "2026-12-01", "monthKey": "2026-12"}, {"itemId": "xls-28-m1", "batchId": "xls-batch-28", "desc": "ticket master - pitbull", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 884.16, "installments": 8, "installmentNumber": 4, "amount": 147.36, "purchaseDate": "2027-01-05", "dueDate": "2027-01-01", "monthKey": "2027-01"}, {"itemId": "xls-28-m2", "batchId": "xls-batch-28", "desc": "ticket master - pitbull", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 884.16, "installments": 8, "installmentNumber": 5, "amount": 147.36, "purchaseDate": "2027-02-05", "dueDate": "2027-02-01", "monthKey": "2027-02"}, {"itemId": "xls-28-m3", "batchId": "xls-batch-28", "desc": "ticket master - pitbull", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 884.16, "installments": 8, "installmentNumber": 6, "amount": 147.36, "purchaseDate": "2027-03-05", "dueDate": "2027-03-01", "monthKey": "2027-03"}, {"itemId": "xls-28-m4", "batchId": "xls-batch-28", "desc": "ticket master - pitbull", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 884.16, "installments": 8, "installmentNumber": 7, "amount": 147.36, "purchaseDate": "2027-04-05", "dueDate": "2027-04-01", "monthKey": "2027-04"}, {"itemId": "xls-28-m5", "batchId": "xls-batch-28", "desc": "ticket master - pitbull", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 884.16, "installments": 8, "installmentNumber": 8, "amount": 147.36, "purchaseDate": "2027-05-05", "dueDate": "2027-05-01", "monthKey": "2027-05"}, {"itemId": "xls-29-m0", "batchId": "xls-batch-29", "desc": "mercado livre", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 427.04, "installments": 10, "installmentNumber": 3, "amount": 53.38, "purchaseDate": "2026-12-05", "dueDate": "2026-12-01", "monthKey": "2026-12"}, {"itemId": "xls-29-m1", "batchId": "xls-batch-29", "desc": "mercado livre", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 427.04, "installments": 10, "installmentNumber": 4, "amount": 53.38, "purchaseDate": "2027-01-05", "dueDate": "2027-01-01", "monthKey": "2027-01"}, {"itemId": "xls-29-m2", "batchId": "xls-batch-29", "desc": "mercado livre", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 427.04, "installments": 10, "installmentNumber": 5, "amount": 53.38, "purchaseDate": "2027-02-05", "dueDate": "2027-02-01", "monthKey": "2027-02"}, {"itemId": "xls-29-m3", "batchId": "xls-batch-29", "desc": "mercado livre", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 427.04, "installments": 10, "installmentNumber": 6, "amount": 53.38, "purchaseDate": "2027-03-05", "dueDate": "2027-03-01", "monthKey": "2027-03"}, {"itemId": "xls-29-m4", "batchId": "xls-batch-29", "desc": "mercado livre", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 427.04, "installments": 10, "installmentNumber": 7, "amount": 53.38, "purchaseDate": "2027-04-05", "dueDate": "2027-04-01", "monthKey": "2027-04"}, {"itemId": "xls-29-m5", "batchId": "xls-batch-29", "desc": "mercado livre", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 427.04, "installments": 10, "installmentNumber": 8, "amount": 53.38, "purchaseDate": "2027-05-05", "dueDate": "2027-05-01", "monthKey": "2027-05"}, {"itemId": "xls-29-m6", "batchId": "xls-batch-29", "desc": "mercado livre", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 427.04, "installments": 10, "installmentNumber": 9, "amount": 53.38, "purchaseDate": "2027-06-05", "dueDate": "2027-06-01", "monthKey": "2027-06"}, {"itemId": "xls-29-m7", "batchId": "xls-batch-29", "desc": "mercado livre", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 427.04, "installments": 10, "installmentNumber": 10, "amount": 53.38, "purchaseDate": "2027-07-05", "dueDate": "2027-07-01", "monthKey": "2027-07"}, {"itemId": "xls-30-m0", "batchId": "xls-batch-30", "desc": "curso", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 327.6, "installments": 10, "installmentNumber": 2, "amount": 36.4, "purchaseDate": "2026-12-05", "dueDate": "2026-12-01", "monthKey": "2026-12"}, {"itemId": "xls-30-m1", "batchId": "xls-batch-30", "desc": "curso", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 327.6, "installments": 10, "installmentNumber": 3, "amount": 36.4, "purchaseDate": "2027-01-05", "dueDate": "2027-01-01", "monthKey": "2027-01"}, {"itemId": "xls-30-m2", "batchId": "xls-batch-30", "desc": "curso", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 327.6, "installments": 10, "installmentNumber": 4, "amount": 36.4, "purchaseDate": "2027-02-05", "dueDate": "2027-02-01", "monthKey": "2027-02"}, {"itemId": "xls-30-m3", "batchId": "xls-batch-30", "desc": "curso", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 327.6, "installments": 10, "installmentNumber": 5, "amount": 36.4, "purchaseDate": "2027-03-05", "dueDate": "2027-03-01", "monthKey": "2027-03"}, {"itemId": "xls-30-m4", "batchId": "xls-batch-30", "desc": "curso", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 327.6, "installments": 10, "installmentNumber": 6, "amount": 36.4, "purchaseDate": "2027-04-05", "dueDate": "2027-04-01", "monthKey": "2027-04"}, {"itemId": "xls-30-m5", "batchId": "xls-batch-30", "desc": "curso", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 327.6, "installments": 10, "installmentNumber": 7, "amount": 36.4, "purchaseDate": "2027-05-05", "dueDate": "2027-05-01", "monthKey": "2027-05"}, {"itemId": "xls-30-m6", "batchId": "xls-batch-30", "desc": "curso", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 327.6, "installments": 10, "installmentNumber": 8, "amount": 36.4, "purchaseDate": "2027-06-05", "dueDate": "2027-06-01", "monthKey": "2027-06"}, {"itemId": "xls-30-m7", "batchId": "xls-batch-30", "desc": "curso", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 327.6, "installments": 10, "installmentNumber": 9, "amount": 36.4, "purchaseDate": "2027-07-05", "dueDate": "2027-07-01", "monthKey": "2027-07"}, {"itemId": "xls-30-m8", "batchId": "xls-batch-30", "desc": "curso", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 327.6, "installments": 10, "installmentNumber": 10, "amount": 36.4, "purchaseDate": "2027-08-05", "dueDate": "2027-08-01", "monthKey": "2027-08"}, {"itemId": "xls-31-m0", "batchId": "xls-batch-31", "desc": "Curso", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 330.0, "installments": 12, "installmentNumber": 2, "amount": 30.0, "purchaseDate": "2026-12-05", "dueDate": "2026-12-01", "monthKey": "2026-12"}, {"itemId": "xls-31-m1", "batchId": "xls-batch-31", "desc": "Curso", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 330.0, "installments": 12, "installmentNumber": 3, "amount": 30.0, "purchaseDate": "2027-01-05", "dueDate": "2027-01-01", "monthKey": "2027-01"}, {"itemId": "xls-31-m2", "batchId": "xls-batch-31", "desc": "Curso", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 330.0, "installments": 12, "installmentNumber": 4, "amount": 30.0, "purchaseDate": "2027-02-05", "dueDate": "2027-02-01", "monthKey": "2027-02"}, {"itemId": "xls-31-m3", "batchId": "xls-batch-31", "desc": "Curso", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 330.0, "installments": 12, "installmentNumber": 5, "amount": 30.0, "purchaseDate": "2027-03-05", "dueDate": "2027-03-01", "monthKey": "2027-03"}, {"itemId": "xls-31-m4", "batchId": "xls-batch-31", "desc": "Curso", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 330.0, "installments": 12, "installmentNumber": 6, "amount": 30.0, "purchaseDate": "2027-04-05", "dueDate": "2027-04-01", "monthKey": "2027-04"}, {"itemId": "xls-31-m5", "batchId": "xls-batch-31", "desc": "Curso", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 330.0, "installments": 12, "installmentNumber": 7, "amount": 30.0, "purchaseDate": "2027-05-05", "dueDate": "2027-05-01", "monthKey": "2027-05"}, {"itemId": "xls-31-m6", "batchId": "xls-batch-31", "desc": "Curso", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 330.0, "installments": 12, "installmentNumber": 8, "amount": 30.0, "purchaseDate": "2027-06-05", "dueDate": "2027-06-01", "monthKey": "2027-06"}, {"itemId": "xls-31-m7", "batchId": "xls-batch-31", "desc": "Curso", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 330.0, "installments": 12, "installmentNumber": 9, "amount": 30.0, "purchaseDate": "2027-07-05", "dueDate": "2027-07-01", "monthKey": "2027-07"}, {"itemId": "xls-31-m8", "batchId": "xls-batch-31", "desc": "Curso", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 330.0, "installments": 12, "installmentNumber": 10, "amount": 30.0, "purchaseDate": "2027-08-05", "dueDate": "2027-08-01", "monthKey": "2027-08"}, {"itemId": "xls-31-m9", "batchId": "xls-batch-31", "desc": "Curso", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 330.0, "installments": 12, "installmentNumber": 11, "amount": 30.0, "purchaseDate": "2027-09-05", "dueDate": "2027-09-01", "monthKey": "2027-09"}, {"itemId": "xls-31-m10", "batchId": "xls-batch-31", "desc": "Curso", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 330.0, "installments": 12, "installmentNumber": 12, "amount": 30.0, "purchaseDate": "2027-10-05", "dueDate": "2027-10-01", "monthKey": "2027-10"}, {"itemId": "xls-32-m0", "batchId": "xls-batch-32", "desc": "curso", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 198.0, "installments": 12, "installmentNumber": 2, "amount": 18.0, "purchaseDate": "2026-12-05", "dueDate": "2026-12-01", "monthKey": "2026-12"}, {"itemId": "xls-32-m1", "batchId": "xls-batch-32", "desc": "curso", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 198.0, "installments": 12, "installmentNumber": 3, "amount": 18.0, "purchaseDate": "2027-01-05", "dueDate": "2027-01-01", "monthKey": "2027-01"}, {"itemId": "xls-32-m2", "batchId": "xls-batch-32", "desc": "curso", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 198.0, "installments": 12, "installmentNumber": 4, "amount": 18.0, "purchaseDate": "2027-02-05", "dueDate": "2027-02-01", "monthKey": "2027-02"}, {"itemId": "xls-32-m3", "batchId": "xls-batch-32", "desc": "curso", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 198.0, "installments": 12, "installmentNumber": 5, "amount": 18.0, "purchaseDate": "2027-03-05", "dueDate": "2027-03-01", "monthKey": "2027-03"}, {"itemId": "xls-32-m4", "batchId": "xls-batch-32", "desc": "curso", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 198.0, "installments": 12, "installmentNumber": 6, "amount": 18.0, "purchaseDate": "2027-04-05", "dueDate": "2027-04-01", "monthKey": "2027-04"}, {"itemId": "xls-32-m5", "batchId": "xls-batch-32", "desc": "curso", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 198.0, "installments": 12, "installmentNumber": 7, "amount": 18.0, "purchaseDate": "2027-05-05", "dueDate": "2027-05-01", "monthKey": "2027-05"}, {"itemId": "xls-32-m6", "batchId": "xls-batch-32", "desc": "curso", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 198.0, "installments": 12, "installmentNumber": 8, "amount": 18.0, "purchaseDate": "2027-06-05", "dueDate": "2027-06-01", "monthKey": "2027-06"}, {"itemId": "xls-32-m7", "batchId": "xls-batch-32", "desc": "curso", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 198.0, "installments": 12, "installmentNumber": 9, "amount": 18.0, "purchaseDate": "2027-07-05", "dueDate": "2027-07-01", "monthKey": "2027-07"}, {"itemId": "xls-32-m8", "batchId": "xls-batch-32", "desc": "curso", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 198.0, "installments": 12, "installmentNumber": 10, "amount": 18.0, "purchaseDate": "2027-08-05", "dueDate": "2027-08-01", "monthKey": "2027-08"}, {"itemId": "xls-32-m9", "batchId": "xls-batch-32", "desc": "curso", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 198.0, "installments": 12, "installmentNumber": 11, "amount": 18.0, "purchaseDate": "2027-09-05", "dueDate": "2027-09-01", "monthKey": "2027-09"}, {"itemId": "xls-32-m10", "batchId": "xls-batch-32", "desc": "curso", "comment": "", "expenseType": "variavel", "bank": "Nubank", "method": "Credito", "totalAmount": 198.0, "installments": 12, "installmentNumber": 12, "amount": 18.0, "purchaseDate": "2027-10-05", "dueDate": "2027-10-01", "monthKey": "2027-10"}, {"itemId": "xls-33-m0", "batchId": "xls-batch-33", "desc": "Plano celular", "comment": "", "expenseType": "fixo", "bank": "Boleto", "method": "Boleto", "totalAmount": 1100.0, "installments": 1, "installmentNumber": 1, "amount": 100.0, "purchaseDate": "2026-12-05", "dueDate": "2026-12-10", "monthKey": "2026-12"}, {"itemId": "xls-33-m1", "batchId": "xls-batch-33", "desc": "Plano celular", "comment": "", "expenseType": "fixo", "bank": "Boleto", "method": "Boleto", "totalAmount": 1100.0, "installments": 1, "installmentNumber": 1, "amount": 100.0, "purchaseDate": "2027-01-05", "dueDate": "2027-01-10", "monthKey": "2027-01"}, {"itemId": "xls-33-m2", "batchId": "xls-batch-33", "desc": "Plano celular", "comment": "", "expenseType": "fixo", "bank": "Boleto", "method": "Boleto", "totalAmount": 1100.0, "installments": 1, "installmentNumber": 1, "amount": 100.0, "purchaseDate": "2027-02-05", "dueDate": "2027-02-10", "monthKey": "2027-02"}, {"itemId": "xls-33-m3", "batchId": "xls-batch-33", "desc": "Plano celular", "comment": "", "expenseType": "fixo", "bank": "Boleto", "method": "Boleto", "totalAmount": 1100.0, "installments": 1, "installmentNumber": 1, "amount": 100.0, "purchaseDate": "2027-03-05", "dueDate": "2027-03-10", "monthKey": "2027-03"}, {"itemId": "xls-33-m4", "batchId": "xls-batch-33", "desc": "Plano celular", "comment": "", "expenseType": "fixo", "bank": "Boleto", "method": "Boleto", "totalAmount": 1100.0, "installments": 1, "installmentNumber": 1, "amount": 100.0, "purchaseDate": "2027-04-05", "dueDate": "2027-04-10", "monthKey": "2027-04"}, {"itemId": "xls-33-m5", "batchId": "xls-batch-33", "desc": "Plano celular", "comment": "", "expenseType": "fixo", "bank": "Boleto", "method": "Boleto", "totalAmount": 1100.0, "installments": 1, "installmentNumber": 1, "amount": 100.0, "purchaseDate": "2027-05-05", "dueDate": "2027-05-10", "monthKey": "2027-05"}, {"itemId": "xls-33-m6", "batchId": "xls-batch-33", "desc": "Plano celular", "comment": "", "expenseType": "fixo", "bank": "Boleto", "method": "Boleto", "totalAmount": 1100.0, "installments": 1, "installmentNumber": 1, "amount": 100.0, "purchaseDate": "2027-06-05", "dueDate": "2027-06-10", "monthKey": "2027-06"}, {"itemId": "xls-33-m7", "batchId": "xls-batch-33", "desc": "Plano celular", "comment": "", "expenseType": "fixo", "bank": "Boleto", "method": "Boleto", "totalAmount": 1100.0, "installments": 1, "installmentNumber": 1, "amount": 100.0, "purchaseDate": "2027-07-05", "dueDate": "2027-07-10", "monthKey": "2027-07"}, {"itemId": "xls-33-m8", "batchId": "xls-batch-33", "desc": "Plano celular", "comment": "", "expenseType": "fixo", "bank": "Boleto", "method": "Boleto", "totalAmount": 1100.0, "installments": 1, "installmentNumber": 1, "amount": 100.0, "purchaseDate": "2027-08-05", "dueDate": "2027-08-10", "monthKey": "2027-08"}, {"itemId": "xls-33-m9", "batchId": "xls-batch-33", "desc": "Plano celular", "comment": "", "expenseType": "fixo", "bank": "Boleto", "method": "Boleto", "totalAmount": 1100.0, "installments": 1, "installmentNumber": 1, "amount": 100.0, "purchaseDate": "2027-09-05", "dueDate": "2027-09-10", "monthKey": "2027-09"}, {"itemId": "xls-33-m10", "batchId": "xls-batch-33", "desc": "Plano celular", "comment": "", "expenseType": "fixo", "bank": "Boleto", "method": "Boleto", "totalAmount": 1100.0, "installments": 1, "installmentNumber": 1, "amount": 100.0, "purchaseDate": "2027-10-05", "dueDate": "2027-10-10", "monthKey": "2027-10"}, {"itemId": "xls-34-m0", "batchId": "xls-batch-34", "desc": "Plano gato", "comment": "", "expenseType": "fixo", "bank": "Nubank", "method": "Credito", "totalAmount": 990.0, "installments": 1, "installmentNumber": 1, "amount": 90.0, "purchaseDate": "2026-12-05", "dueDate": "2026-12-01", "monthKey": "2026-12"}, {"itemId": "xls-34-m1", "batchId": "xls-batch-34", "desc": "Plano gato", "comment": "", "expenseType": "fixo", "bank": "Nubank", "method": "Credito", "totalAmount": 990.0, "installments": 1, "installmentNumber": 1, "amount": 90.0, "purchaseDate": "2027-01-05", "dueDate": "2027-01-01", "monthKey": "2027-01"}, {"itemId": "xls-34-m2", "batchId": "xls-batch-34", "desc": "Plano gato", "comment": "", "expenseType": "fixo", "bank": "Nubank", "method": "Credito", "totalAmount": 990.0, "installments": 1, "installmentNumber": 1, "amount": 90.0, "purchaseDate": "2027-02-05", "dueDate": "2027-02-01", "monthKey": "2027-02"}, {"itemId": "xls-34-m3", "batchId": "xls-batch-34", "desc": "Plano gato", "comment": "", "expenseType": "fixo", "bank": "Nubank", "method": "Credito", "totalAmount": 990.0, "installments": 1, "installmentNumber": 1, "amount": 90.0, "purchaseDate": "2027-03-05", "dueDate": "2027-03-01", "monthKey": "2027-03"}, {"itemId": "xls-34-m4", "batchId": "xls-batch-34", "desc": "Plano gato", "comment": "", "expenseType": "fixo", "bank": "Nubank", "method": "Credito", "totalAmount": 990.0, "installments": 1, "installmentNumber": 1, "amount": 90.0, "purchaseDate": "2027-04-05", "dueDate": "2027-04-01", "monthKey": "2027-04"}, {"itemId": "xls-34-m5", "batchId": "xls-batch-34", "desc": "Plano gato", "comment": "", "expenseType": "fixo", "bank": "Nubank", "method": "Credito", "totalAmount": 990.0, "installments": 1, "installmentNumber": 1, "amount": 90.0, "purchaseDate": "2027-05-05", "dueDate": "2027-05-01", "monthKey": "2027-05"}, {"itemId": "xls-34-m6", "batchId": "xls-batch-34", "desc": "Plano gato", "comment": "", "expenseType": "fixo", "bank": "Nubank", "method": "Credito", "totalAmount": 990.0, "installments": 1, "installmentNumber": 1, "amount": 90.0, "purchaseDate": "2027-06-05", "dueDate": "2027-06-01", "monthKey": "2027-06"}, {"itemId": "xls-34-m7", "batchId": "xls-batch-34", "desc": "Plano gato", "comment": "", "expenseType": "fixo", "bank": "Nubank", "method": "Credito", "totalAmount": 990.0, "installments": 1, "installmentNumber": 1, "amount": 90.0, "purchaseDate": "2027-07-05", "dueDate": "2027-07-01", "monthKey": "2027-07"}, {"itemId": "xls-34-m8", "batchId": "xls-batch-34", "desc": "Plano gato", "comment": "", "expenseType": "fixo", "bank": "Nubank", "method": "Credito", "totalAmount": 990.0, "installments": 1, "installmentNumber": 1, "amount": 90.0, "purchaseDate": "2027-08-05", "dueDate": "2027-08-01", "monthKey": "2027-08"}, {"itemId": "xls-34-m9", "batchId": "xls-batch-34", "desc": "Plano gato", "comment": "", "expenseType": "fixo", "bank": "Nubank", "method": "Credito", "totalAmount": 990.0, "installments": 1, "installmentNumber": 1, "amount": 90.0, "purchaseDate": "2027-09-05", "dueDate": "2027-09-01", "monthKey": "2027-09"}, {"itemId": "xls-34-m10", "batchId": "xls-batch-34", "desc": "Plano gato", "comment": "", "expenseType": "fixo", "bank": "Nubank", "method": "Credito", "totalAmount": 990.0, "installments": 1, "installmentNumber": 1, "amount": 90.0, "purchaseDate": "2027-10-05", "dueDate": "2027-10-01", "monthKey": "2027-10"}, {"itemId": "xls-35-m0", "batchId": "xls-batch-35", "desc": "MBA FAAP", "comment": "", "expenseType": "fixo", "bank": "Itau", "method": "Credito", "totalAmount": 2029.83, "installments": 1, "installmentNumber": 1, "amount": 184.53, "purchaseDate": "2026-12-05", "dueDate": "2026-12-15", "monthKey": "2026-12"}, {"itemId": "xls-35-m1", "batchId": "xls-batch-35", "desc": "MBA FAAP", "comment": "", "expenseType": "fixo", "bank": "Itau", "method": "Credito", "totalAmount": 2029.83, "installments": 1, "installmentNumber": 1, "amount": 184.53, "purchaseDate": "2027-01-05", "dueDate": "2027-01-15", "monthKey": "2027-01"}, {"itemId": "xls-35-m2", "batchId": "xls-batch-35", "desc": "MBA FAAP", "comment": "", "expenseType": "fixo", "bank": "Itau", "method": "Credito", "totalAmount": 2029.83, "installments": 1, "installmentNumber": 1, "amount": 184.53, "purchaseDate": "2027-02-05", "dueDate": "2027-02-15", "monthKey": "2027-02"}, {"itemId": "xls-35-m3", "batchId": "xls-batch-35", "desc": "MBA FAAP", "comment": "", "expenseType": "fixo", "bank": "Itau", "method": "Credito", "totalAmount": 2029.83, "installments": 1, "installmentNumber": 1, "amount": 184.53, "purchaseDate": "2027-03-05", "dueDate": "2027-03-15", "monthKey": "2027-03"}, {"itemId": "xls-35-m4", "batchId": "xls-batch-35", "desc": "MBA FAAP", "comment": "", "expenseType": "fixo", "bank": "Itau", "method": "Credito", "totalAmount": 2029.83, "installments": 1, "installmentNumber": 1, "amount": 184.53, "purchaseDate": "2027-04-05", "dueDate": "2027-04-15", "monthKey": "2027-04"}, {"itemId": "xls-35-m5", "batchId": "xls-batch-35", "desc": "MBA FAAP", "comment": "", "expenseType": "fixo", "bank": "Itau", "method": "Credito", "totalAmount": 2029.83, "installments": 1, "installmentNumber": 1, "amount": 184.53, "purchaseDate": "2027-05-05", "dueDate": "2027-05-15", "monthKey": "2027-05"}, {"itemId": "xls-35-m6", "batchId": "xls-batch-35", "desc": "MBA FAAP", "comment": "", "expenseType": "fixo", "bank": "Itau", "method": "Credito", "totalAmount": 2029.83, "installments": 1, "installmentNumber": 1, "amount": 184.53, "purchaseDate": "2027-06-05", "dueDate": "2027-06-15", "monthKey": "2027-06"}, {"itemId": "xls-35-m7", "batchId": "xls-batch-35", "desc": "MBA FAAP", "comment": "", "expenseType": "fixo", "bank": "Itau", "method": "Credito", "totalAmount": 2029.83, "installments": 1, "installmentNumber": 1, "amount": 184.53, "purchaseDate": "2027-07-05", "dueDate": "2027-07-15", "monthKey": "2027-07"}, {"itemId": "xls-35-m8", "batchId": "xls-batch-35", "desc": "MBA FAAP", "comment": "", "expenseType": "fixo", "bank": "Itau", "method": "Credito", "totalAmount": 2029.83, "installments": 1, "installmentNumber": 1, "amount": 184.53, "purchaseDate": "2027-08-05", "dueDate": "2027-08-15", "monthKey": "2027-08"}, {"itemId": "xls-35-m9", "batchId": "xls-batch-35", "desc": "MBA FAAP", "comment": "", "expenseType": "fixo", "bank": "Itau", "method": "Credito", "totalAmount": 2029.83, "installments": 1, "installmentNumber": 1, "amount": 184.53, "purchaseDate": "2027-09-05", "dueDate": "2027-09-15", "monthKey": "2027-09"}, {"itemId": "xls-35-m10", "batchId": "xls-batch-35", "desc": "MBA FAAP", "comment": "", "expenseType": "fixo", "bank": "Itau", "method": "Credito", "totalAmount": 2029.83, "installments": 1, "installmentNumber": 1, "amount": 184.53, "purchaseDate": "2027-10-05", "dueDate": "2027-10-15", "monthKey": "2027-10"}, {"itemId": "xls-36-m0", "batchId": "xls-batch-36", "desc": "Boleto curso", "comment": "", "expenseType": "fixo", "bank": "Boleto", "method": "Boleto", "totalAmount": 309.0, "installments": 3, "installmentNumber": 1, "amount": 103.0, "purchaseDate": "2026-12-05", "dueDate": "2026-12-10", "monthKey": "2026-12"}, {"itemId": "xls-36-m1", "batchId": "xls-batch-36", "desc": "Boleto curso", "comment": "", "expenseType": "fixo", "bank": "Boleto", "method": "Boleto", "totalAmount": 309.0, "installments": 3, "installmentNumber": 2, "amount": 103.0, "purchaseDate": "2027-01-05", "dueDate": "2027-01-10", "monthKey": "2027-01"}, {"itemId": "xls-36-m2", "batchId": "xls-batch-36", "desc": "Boleto curso", "comment": "", "expenseType": "fixo", "bank": "Boleto", "method": "Boleto", "totalAmount": 309.0, "installments": 3, "installmentNumber": 3, "amount": 103.0, "purchaseDate": "2027-02-05", "dueDate": "2027-02-10", "monthKey": "2027-02"}, {"itemId": "xls-37-m0", "batchId": "xls-batch-37", "desc": "Spotify", "comment": "", "expenseType": "fixo", "bank": "Nubank", "method": "Credito", "totalAmount": 262.9, "installments": 1, "installmentNumber": 1, "amount": 23.9, "purchaseDate": "2026-12-05", "dueDate": "2026-12-01", "monthKey": "2026-12"}, {"itemId": "xls-37-m1", "batchId": "xls-batch-37", "desc": "Spotify", "comment": "", "expenseType": "fixo", "bank": "Nubank", "method": "Credito", "totalAmount": 262.9, "installments": 1, "installmentNumber": 1, "amount": 23.9, "purchaseDate": "2027-01-05", "dueDate": "2027-01-01", "monthKey": "2027-01"}, {"itemId": "xls-37-m2", "batchId": "xls-batch-37", "desc": "Spotify", "comment": "", "expenseType": "fixo", "bank": "Nubank", "method": "Credito", "totalAmount": 262.9, "installments": 1, "installmentNumber": 1, "amount": 23.9, "purchaseDate": "2027-02-05", "dueDate": "2027-02-01", "monthKey": "2027-02"}, {"itemId": "xls-37-m3", "batchId": "xls-batch-37", "desc": "Spotify", "comment": "", "expenseType": "fixo", "bank": "Nubank", "method": "Credito", "totalAmount": 262.9, "installments": 1, "installmentNumber": 1, "amount": 23.9, "purchaseDate": "2027-03-05", "dueDate": "2027-03-01", "monthKey": "2027-03"}, {"itemId": "xls-37-m4", "batchId": "xls-batch-37", "desc": "Spotify", "comment": "", "expenseType": "fixo", "bank": "Nubank", "method": "Credito", "totalAmount": 262.9, "installments": 1, "installmentNumber": 1, "amount": 23.9, "purchaseDate": "2027-04-05", "dueDate": "2027-04-01", "monthKey": "2027-04"}, {"itemId": "xls-37-m5", "batchId": "xls-batch-37", "desc": "Spotify", "comment": "", "expenseType": "fixo", "bank": "Nubank", "method": "Credito", "totalAmount": 262.9, "installments": 1, "installmentNumber": 1, "amount": 23.9, "purchaseDate": "2027-05-05", "dueDate": "2027-05-01", "monthKey": "2027-05"}, {"itemId": "xls-37-m6", "batchId": "xls-batch-37", "desc": "Spotify", "comment": "", "expenseType": "fixo", "bank": "Nubank", "method": "Credito", "totalAmount": 262.9, "installments": 1, "installmentNumber": 1, "amount": 23.9, "purchaseDate": "2027-06-05", "dueDate": "2027-06-01", "monthKey": "2027-06"}, {"itemId": "xls-37-m7", "batchId": "xls-batch-37", "desc": "Spotify", "comment": "", "expenseType": "fixo", "bank": "Nubank", "method": "Credito", "totalAmount": 262.9, "installments": 1, "installmentNumber": 1, "amount": 23.9, "purchaseDate": "2027-07-05", "dueDate": "2027-07-01", "monthKey": "2027-07"}, {"itemId": "xls-37-m8", "batchId": "xls-batch-37", "desc": "Spotify", "comment": "", "expenseType": "fixo", "bank": "Nubank", "method": "Credito", "totalAmount": 262.9, "installments": 1, "installmentNumber": 1, "amount": 23.9, "purchaseDate": "2027-08-05", "dueDate": "2027-08-01", "monthKey": "2027-08"}, {"itemId": "xls-37-m9", "batchId": "xls-batch-37", "desc": "Spotify", "comment": "", "expenseType": "fixo", "bank": "Nubank", "method": "Credito", "totalAmount": 262.9, "installments": 1, "installmentNumber": 1, "amount": 23.9, "purchaseDate": "2027-09-05", "dueDate": "2027-09-01", "monthKey": "2027-09"}, {"itemId": "xls-37-m10", "batchId": "xls-batch-37", "desc": "Spotify", "comment": "", "expenseType": "fixo", "bank": "Nubank", "method": "Credito", "totalAmount": 262.9, "installments": 1, "installmentNumber": 1, "amount": 23.9, "purchaseDate": "2027-10-05", "dueDate": "2027-10-01", "monthKey": "2027-10"}, {"itemId": "xls-38-m0", "batchId": "xls-batch-38", "desc": "Consórcio", "comment": "", "expenseType": "fixo", "bank": "Boleto", "method": "Boleto", "totalAmount": 13200.0, "installments": 1, "installmentNumber": 1, "amount": 1200.0, "purchaseDate": "2026-12-05", "dueDate": "2026-12-10", "monthKey": "2026-12"}, {"itemId": "xls-38-m1", "batchId": "xls-batch-38", "desc": "Consórcio", "comment": "", "expenseType": "fixo", "bank": "Boleto", "method": "Boleto", "totalAmount": 13200.0, "installments": 1, "installmentNumber": 1, "amount": 1200.0, "purchaseDate": "2027-01-05", "dueDate": "2027-01-10", "monthKey": "2027-01"}, {"itemId": "xls-38-m2", "batchId": "xls-batch-38", "desc": "Consórcio", "comment": "", "expenseType": "fixo", "bank": "Boleto", "method": "Boleto", "totalAmount": 13200.0, "installments": 1, "installmentNumber": 1, "amount": 1200.0, "purchaseDate": "2027-02-05", "dueDate": "2027-02-10", "monthKey": "2027-02"}, {"itemId": "xls-38-m3", "batchId": "xls-batch-38", "desc": "Consórcio", "comment": "", "expenseType": "fixo", "bank": "Boleto", "method": "Boleto", "totalAmount": 13200.0, "installments": 1, "installmentNumber": 1, "amount": 1200.0, "purchaseDate": "2027-03-05", "dueDate": "2027-03-10", "monthKey": "2027-03"}, {"itemId": "xls-38-m4", "batchId": "xls-batch-38", "desc": "Consórcio", "comment": "", "expenseType": "fixo", "bank": "Boleto", "method": "Boleto", "totalAmount": 13200.0, "installments": 1, "installmentNumber": 1, "amount": 1200.0, "purchaseDate": "2027-04-05", "dueDate": "2027-04-10", "monthKey": "2027-04"}, {"itemId": "xls-38-m5", "batchId": "xls-batch-38", "desc": "Consórcio", "comment": "", "expenseType": "fixo", "bank": "Boleto", "method": "Boleto", "totalAmount": 13200.0, "installments": 1, "installmentNumber": 1, "amount": 1200.0, "purchaseDate": "2027-05-05", "dueDate": "2027-05-10", "monthKey": "2027-05"}, {"itemId": "xls-38-m6", "batchId": "xls-batch-38", "desc": "Consórcio", "comment": "", "expenseType": "fixo", "bank": "Boleto", "method": "Boleto", "totalAmount": 13200.0, "installments": 1, "installmentNumber": 1, "amount": 1200.0, "purchaseDate": "2027-06-05", "dueDate": "2027-06-10", "monthKey": "2027-06"}, {"itemId": "xls-38-m7", "batchId": "xls-batch-38", "desc": "Consórcio", "comment": "", "expenseType": "fixo", "bank": "Boleto", "method": "Boleto", "totalAmount": 13200.0, "installments": 1, "installmentNumber": 1, "amount": 1200.0, "purchaseDate": "2027-07-05", "dueDate": "2027-07-10", "monthKey": "2027-07"}, {"itemId": "xls-38-m8", "batchId": "xls-batch-38", "desc": "Consórcio", "comment": "", "expenseType": "fixo", "bank": "Boleto", "method": "Boleto", "totalAmount": 13200.0, "installments": 1, "installmentNumber": 1, "amount": 1200.0, "purchaseDate": "2027-08-05", "dueDate": "2027-08-10", "monthKey": "2027-08"}, {"itemId": "xls-38-m9", "batchId": "xls-batch-38", "desc": "Consórcio", "comment": "", "expenseType": "fixo", "bank": "Boleto", "method": "Boleto", "totalAmount": 13200.0, "installments": 1, "installmentNumber": 1, "amount": 1200.0, "purchaseDate": "2027-09-05", "dueDate": "2027-09-10", "monthKey": "2027-09"}, {"itemId": "xls-38-m10", "batchId": "xls-batch-38", "desc": "Consórcio", "comment": "", "expenseType": "fixo", "bank": "Boleto", "method": "Boleto", "totalAmount": 13200.0, "installments": 1, "installmentNumber": 1, "amount": 1200.0, "purchaseDate": "2027-10-05", "dueDate": "2027-10-10", "monthKey": "2027-10"}, {"itemId": "xls-39-m0", "batchId": "xls-batch-39", "desc": "Amazon", "comment": "", "expenseType": "fixo", "bank": "Nubank", "method": "Credito", "totalAmount": 218.9, "installments": 1, "installmentNumber": 1, "amount": 19.9, "purchaseDate": "2026-12-05", "dueDate": "2026-12-01", "monthKey": "2026-12"}, {"itemId": "xls-39-m1", "batchId": "xls-batch-39", "desc": "Amazon", "comment": "", "expenseType": "fixo", "bank": "Nubank", "method": "Credito", "totalAmount": 218.9, "installments": 1, "installmentNumber": 1, "amount": 19.9, "purchaseDate": "2027-01-05", "dueDate": "2027-01-01", "monthKey": "2027-01"}, {"itemId": "xls-39-m2", "batchId": "xls-batch-39", "desc": "Amazon", "comment": "", "expenseType": "fixo", "bank": "Nubank", "method": "Credito", "totalAmount": 218.9, "installments": 1, "installmentNumber": 1, "amount": 19.9, "purchaseDate": "2027-02-05", "dueDate": "2027-02-01", "monthKey": "2027-02"}, {"itemId": "xls-39-m3", "batchId": "xls-batch-39", "desc": "Amazon", "comment": "", "expenseType": "fixo", "bank": "Nubank", "method": "Credito", "totalAmount": 218.9, "installments": 1, "installmentNumber": 1, "amount": 19.9, "purchaseDate": "2027-03-05", "dueDate": "2027-03-01", "monthKey": "2027-03"}, {"itemId": "xls-39-m4", "batchId": "xls-batch-39", "desc": "Amazon", "comment": "", "expenseType": "fixo", "bank": "Nubank", "method": "Credito", "totalAmount": 218.9, "installments": 1, "installmentNumber": 1, "amount": 19.9, "purchaseDate": "2027-04-05", "dueDate": "2027-04-01", "monthKey": "2027-04"}, {"itemId": "xls-39-m5", "batchId": "xls-batch-39", "desc": "Amazon", "comment": "", "expenseType": "fixo", "bank": "Nubank", "method": "Credito", "totalAmount": 218.9, "installments": 1, "installmentNumber": 1, "amount": 19.9, "purchaseDate": "2027-05-05", "dueDate": "2027-05-01", "monthKey": "2027-05"}, {"itemId": "xls-39-m6", "batchId": "xls-batch-39", "desc": "Amazon", "comment": "", "expenseType": "fixo", "bank": "Nubank", "method": "Credito", "totalAmount": 218.9, "installments": 1, "installmentNumber": 1, "amount": 19.9, "purchaseDate": "2027-06-05", "dueDate": "2027-06-01", "monthKey": "2027-06"}, {"itemId": "xls-39-m7", "batchId": "xls-batch-39", "desc": "Amazon", "comment": "", "expenseType": "fixo", "bank": "Nubank", "method": "Credito", "totalAmount": 218.9, "installments": 1, "installmentNumber": 1, "amount": 19.9, "purchaseDate": "2027-07-05", "dueDate": "2027-07-01", "monthKey": "2027-07"}, {"itemId": "xls-39-m8", "batchId": "xls-batch-39", "desc": "Amazon", "comment": "", "expenseType": "fixo", "bank": "Nubank", "method": "Credito", "totalAmount": 218.9, "installments": 1, "installmentNumber": 1, "amount": 19.9, "purchaseDate": "2027-08-05", "dueDate": "2027-08-01", "monthKey": "2027-08"}, {"itemId": "xls-39-m9", "batchId": "xls-batch-39", "desc": "Amazon", "comment": "", "expenseType": "fixo", "bank": "Nubank", "method": "Credito", "totalAmount": 218.9, "installments": 1, "installmentNumber": 1, "amount": 19.9, "purchaseDate": "2027-09-05", "dueDate": "2027-09-01", "monthKey": "2027-09"}, {"itemId": "xls-39-m10", "batchId": "xls-batch-39", "desc": "Amazon", "comment": "", "expenseType": "fixo", "bank": "Nubank", "method": "Credito", "totalAmount": 218.9, "installments": 1, "installmentNumber": 1, "amount": 19.9, "purchaseDate": "2027-10-05", "dueDate": "2027-10-01", "monthKey": "2027-10"}];
+
+    function todayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function addMonthsKey(ym, delta) {
+      const [y, m] = ym.split("-").map(Number);
+      const dt = new Date(y, m - 1 + delta, 1);
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}`;
+    }
+
+    function formatMonthPt(ym) {
+      const [y, m] = ym.split("-").map(Number);
+      const dt = new Date(y, m - 1, 1);
+      return dt.toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
+    }
+
+    function formatBRL(val) {
+      return Number(val || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function computeDueDate(bank, purchaseDateStr, installmentIndex, customBoletoDue) {
+      if (bank === "Boleto") {
+        if (installmentIndex === 0 && customBoletoDue) return customBoletoDue;
+        const base = customBoletoDue || purchaseDateStr;
+        const [y, m, d] = base.split("-").map(Number);
+        const dt = new Date(y, m - 1 + installmentIndex, d);
+        return dt.toISOString().slice(0, 10);
+      }
+      const dueDay = BANKS[bank].dueDay;
+      const [y, m, d] = purchaseDateStr.split("-").map(Number);
+      const monthOffset = d > dueDay ? 1 : 0;
+      const target = new Date(y, m - 1 + monthOffset + installmentIndex, 1);
+      const lastDay = new Date(target.getFullYear(), target.getMonth() + 1, 0).getDate();
+      const clampedDay = Math.min(dueDay, lastDay);
+      return `${target.getFullYear()}-${String(target.getMonth() + 1).padStart(2, "0")}-${String(clampedDay).padStart(2, "0")}`;
+    }
+
+    function createLaunchItems({ desc, comment, expenseType, method, bank, totalAmount, installments, purchaseDate, customDueDate }) {
+      const n = Math.max(1, parseInt(installments, 10) || 1);
+      const total = Number(totalAmount);
+      const perInstallment = total / n;
+      const batchId = `grp-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+      const out = [];
+
+      for (let i = 0; i < n; i++) {
+        const dueDate = computeDueDate(bank, purchaseDate, i, customDueDate);
+        out.push({
+          itemId: `${batchId}-p${i + 1}`,
+          batchId,
+          desc,
+          comment: comment || "",
+          expenseType: expenseType || "variavel",
+          method: method || (bank === "Boleto" ? "Boleto" : "Credito"),
+          bank,
+          totalAmount: total,
+          installments: n,
+          installmentNumber: i + 1,
+          amount: perInstallment,
+          purchaseDate,
+          dueDate,
+          monthKey: dueDate.slice(0, 7)
+        });
+      }
+      return out;
+    }
+
+    function getDefaultState() {
+      return {
+        activeTab: "gastos",
+        viewMode: "geral",
+        selectedMonth: "2026-12",
+        selectedForecastMonth: null,
+        selectedBanks: Object.keys(BANKS),
+        formOpen: false,
+        cdiRate: 10.65,
+        simAdiantamento: 1800,
+        simSalario: 2200,
+        simValorModo: "mensal",
+        simAdiantarExtra: 0,
+        items: INITIAL_XLS_ITEMS,
+        buckets: [
+          { id: "aposentadoria", name: "Aposentadoria", horizon: "50–60 anos", balance: 0, monthlyPlan: 630, target: 150000 },
+          { id: "italia", name: "Viagem Itália", horizon: "18 meses", balance: 0, monthlyPlan: 800, target: 15000 },
+          { id: "carro", name: "Entrada Carro", horizon: "2–3 anos", balance: 0, monthlyPlan: 400, target: 20000 },
+          { id: "gato", name: "Reserva Gato", horizon: "Ciclo pet", balance: 0, monthlyPlan: 200, target: 4000 }
+        ],
+        deposits: []
+      };
+    }
+
+    function saveState(targetState = state) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(targetState));
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          const initial = getDefaultState();
+          saveState(initial);
+          return initial;
+        }
+        const parsed = JSON.parse(raw);
+        return { ...getDefaultState(), ...parsed };
+      } catch {
+        const fallback = getDefaultState();
+        saveState(fallback);
+        return fallback;
+      }
+    }
+
+    let state = loadState();
+    let donutChart = null;
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      saveState();
+      document.getElementById("tab-gastos").classList.toggle("active-panel", tab === "gastos");
+      document.getElementById("tab-investimentos").classList.toggle("active-panel", tab === "investimentos");
+      document.getElementById("nav-gastos").classList.toggle("active", tab === "gastos");
+      document.getElementById("nav-investimentos").classList.toggle("active", tab === "investimentos");
+      if (tab === "gastos") renderGastos();
+      if (tab === "investimentos") renderInvestimentos();
+    }
+
+    function renderGastos() {
+      const isMensal = state.viewMode === "mensal";
+      document.getElementById("mode-geral").classList.toggle("active", !isMensal);
+      document.getElementById("mode-mensal").classList.toggle("active", isMensal);
+      document.getElementById("view-badge").textContent = isMensal ? `Mensal (${formatMonthPt(state.selectedMonth)})` : "Geral";
+      document.getElementById("month-selector").style.display = isMensal ? "flex" : "none";
+      document.getElementById("current-month-label").textContent = formatMonthPt(state.selectedMonth);
+      document.getElementById("form-card").style.display = state.formOpen ? "block" : "none";
+
+      const allItems = state.items || [];
+      const periodItems = allItems.filter((it) => (isMensal ? it.monthKey === state.selectedMonth : true));
+      const filtered = periodItems.filter((it) => state.selectedBanks.includes(it.bank));
+
+      const totalCompras = filtered.reduce((acc, it) => acc + it.amount, 0);
+      const totalAvista = filtered.filter((it) => it.installments === 1).reduce((acc, it) => acc + it.amount, 0);
+      const totalParcelado = filtered.filter((it) => it.installments > 1).reduce((acc, it) => acc + it.amount, 0);
+
+      document.getElementById("stat-total-compras").textContent = formatBRL(totalCompras);
+      document.getElementById("stat-avista").textContent = formatBRL(totalAvista);
+      document.getElementById("stat-parcelado").textContent = formatBRL(totalParcelado);
+
+      const fixoItems = filtered.filter((it) => it.expenseType === "fixo");
+      const varItems = filtered.filter((it) => it.expenseType !== "fixo");
+
+      function groupForTwoCol(list) {
+        const map = new Map();
+        for (const it of list) {
+          if (!map.has(it.batchId)) {
+            map.set(it.batchId, {
+              desc: it.desc,
+              comment: it.comment || "",
+              totalAmount: it.totalAmount,
+              installments: it.installments,
+              color: BANKS[it.bank] ? BANKS[it.bank].color : "#0284c7"
+            });
+          }
+        }
+        return Array.from(map.values());
+      }
+
+      const fixoGrouped = groupForTwoCol(fixoItems);
+      const varGrouped = groupForTwoCol(varItems);
+
+      document.getElementById("sum-fixo").textContent = formatBRL(fixoGrouped.reduce((a, b) => a + b.totalAmount, 0));
+      document.getElementById("sum-variavel").textContent = formatBRL(varGrouped.reduce((a, b) => a + b.totalAmount, 0));
+
+      function renderTwoColList(elId, rows, emptyText) {
+        const el = document.getElementById(elId);
+        if (!rows.length) {
+          el.innerHTML = `<div class="empty-state">${emptyText}</div>`;
+          return;
+        }
+        el.innerHTML = "";
+        for (const r of rows) {
+          const instText = r.installments > 1 ? `Parcelado em ${r.installments}x` : `À vista (1x)`;
+          const cmtText = r.comment ? ` • ${escapeHtml(r.comment)}` : "";
+          const div = document.createElement("div");
+          div.className = "col-item";
+          div.innerHTML = `
+            <div class="col-item-top">
+              <span class="bullet-dot" style="background:${r.color}"></span>
+              <span class="col-item-name">${escapeHtml(r.desc)}</span>
+            </div>
+            <span class="col-item-val">${formatBRL(r.totalAmount)}</span>
+            <span class="col-item-inst">${instText}${cmtText}</span>
+          `;
+          el.appendChild(div);
+        }
+      }
+
+      renderTwoColList("list-fixo", fixoGrouped, "Sem gastos fixos");
+      renderTwoColList("list-variavel", varGrouped, "Sem gastos variáveis");
+
+      const sumsByBank = {};
+      for (const b of Object.keys(BANKS)) {
+        sumsByBank[b] = periodItems.filter((it) => it.bank === b).reduce((acc, it) => acc + it.amount, 0);
+      }
+
+      const checklistEl = document.getElementById("bank-checklist");
+      checklistEl.innerHTML = "";
+      for (const [key, meta] of Object.entries(BANKS)) {
+        const checked = state.selectedBanks.includes(key);
+        const row = document.createElement("div");
+        row.className = `check-item ${checked ? "checked" : ""}`;
+        row.innerHTML = `
+          <div class="check-left">
+            <input type="checkbox" ${checked ? "checked" : ""} aria-label="${meta.label}" />
+            <span class="dot" style="background:${meta.color}"></span>
+            <div>
+              <span class="bank-name">${meta.label}</span>
+              <span class="bank-due">${meta.dueRule}</span>
+            </div>
+          </div>
+          <span class="bank-sum">${formatBRL(sumsByBank[key])}</span>
+        `;
+        row.addEventListener("click", (e) => {
+          if (e.target.tagName !== "INPUT") {
+            const cb = row.querySelector("input");
+            cb.checked = !cb.checked;
+          }
+          const isChecked = row.querySelector("input").checked;
+          if (isChecked) {
+            if (!state.selectedBanks.includes(key)) state.selectedBanks.push(key);
+          } else {
+            state.selectedBanks = state.selectedBanks.filter((x) => x !== key);
+          }
+          saveState();
+          renderGastos();
+        });
+        checklistEl.appendChild(row);
+      }
+
+      document.getElementById("donut-total").textContent = formatBRL(totalCompras);
+      document.getElementById("donut-sub").textContent = isMensal ? formatMonthPt(state.selectedMonth) : "Total filtrado";
+
+      const activeBanks = Object.keys(BANKS).filter((b) => state.selectedBanks.includes(b));
+      const chartLabels = activeBanks.map((b) => BANKS[b].label);
+      const chartData = activeBanks.map((b) => sumsByBank[b]);
+      const chartColors = activeBanks.map((b) => BANKS[b].color);
+
+      const ctx = document.getElementById("donutChart").getContext("2d");
+      if (donutChart) donutChart.destroy();
+      donutChart = new Chart(ctx, {
+        type: "doughnut",
+        data: {
+          labels: chartLabels.length ? chartLabels : ["Sem seleção"],
+          datasets: [{
+            data: chartData.some((v) => v > 0) ? chartData : [1],
+            backgroundColor: chartData.some((v) => v > 0) ? chartColors : ["#e2e8f0"],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: true,
+          cutout: "72%",
+          plugins: { legend: { display: false } }
+        }
+      });
+
+      const baseYM = state.selectedMonth || "2026-12";
+      const forecastEl = document.getElementById("six-month-forecast");
+      forecastEl.innerHTML = "";
+      const months6 = [];
+      for (let i = 0; i < 6; i++) {
+        const ym = addMonthsKey(baseYM, i);
+        const mItems = allItems.filter((it) => it.monthKey === ym && state.selectedBanks.includes(it.bank));
+        const mParcelado = mItems.filter((it) => it.installments > 1).reduce((a, b) => a + b.amount, 0);
+        const mTotal = mItems.reduce((a, b) => a + b.amount, 0);
+        months6.push({ ym, mParcelado, mTotal, items: mItems });
+
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = `forecast-pill ${state.selectedForecastMonth === ym ? "selected-month" : ""}`;
+        pill.innerHTML = `
+          <span class="m-title">${formatMonthPt(ym)}</span>
+          <span class="m-val">${formatBRL(mParcelado)}</span>
+          <span class="m-sub">Parcelas • Total ${formatBRL(mTotal)}</span>
+        `;
+        pill.addEventListener("click", () => {
+          state.selectedForecastMonth = state.selectedForecastMonth === ym ? null : ym;
+          saveState();
+          renderGastos();
+        });
+        forecastEl.appendChild(pill);
+      }
+
+      const detailEl = document.getElementById("forecast-detail");
+      if (state.selectedForecastMonth) {
+        const chosen = months6.find((m) => m.ym === state.selectedForecastMonth);
+        const parcOnly = (chosen ? chosen.items : []).filter((it) => it.installments > 1);
+        detailEl.style.display = "flex";
+        if (!parcOnly.length) {
+          detailEl.innerHTML = `<span>Nenhuma parcela futura em <strong>${formatMonthPt(state.selectedForecastMonth)}</strong>.</span>`;
+        } else {
+          const listStr = parcOnly
+            .map((p) => `${p.desc} (${p.installmentNumber}/${p.installments} — ${formatBRL(p.amount)})`)
+            .join(" • ");
+          detailEl.innerHTML = `<div><strong>${formatMonthPt(state.selectedForecastMonth)}:</strong> ${listStr}</div>`;
+        }
+      } else {
+        detailEl.style.display = "none";
+      }
+
+      const extractEl = document.getElementById("extract-list");
+      const sorted = [...filtered].sort((a, b) => b.dueDate.localeCompare(a.dueDate));
+      document.getElementById("extract-count").textContent = `${sorted.length} ${sorted.length === 1 ? "item" : "itens"}`;
+
+      if (!sorted.length) {
+        extractEl.innerHTML = `<div class="empty-state">Nenhum lançamento encontrado para o filtro atual.</div>`;
+      } else {
+        extractEl.innerHTML = "";
+        for (const it of sorted) {
+          const row = document.createElement("div");
+          row.className = "tx-row";
+          const parcLabel = it.installments > 1 ? ` • Parcela ${it.installmentNumber}/${it.installments}` : " • À vista";
+          const tipoLabel = it.expenseType === "fixo" ? "Fixo" : "Variável";
+          const cmtLabel = it.comment ? ` • ${escapeHtml(it.comment)}` : "";
+          row.innerHTML = `
+            <div class="tx-main">
+              <span class="tx-title">${escapeHtml(it.desc)}${parcLabel}</span>
+              <span class="tx-meta">${tipoLabel} • ${it.method} • ${BANKS[it.bank].label} • Venc. ${formatDatePt(it.dueDate)}${cmtLabel}</span>
+            </div>
+            <div class="tx-right">
+              <span class="tx-amount">${formatBRL(it.amount)}</span>
+              <button class="btn-del" type="button">Excluir</button>
+            </div>
+          `;
+          row.querySelector(".btn-del").addEventListener("click", () => {
+            state.items = state.items.filter((entry) => entry.itemId !== it.itemId);
+            saveState();
+            renderGastos();
+          });
+          extractEl.appendChild(row);
+        }
+      }
+
+      updateInstallmentPreview();
+      updateSimulationResult();
+    }
+
+    function formatDatePt(iso) {
+      const [y, m, d] = iso.split("-");
+      return `${d}/${m}/${y}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function updateInstallmentPreview() {
+      const total = parseFloat(document.getElementById("exp-amount").value) || 0;
+      const n = Math.max(1, parseInt(document.getElementById("exp-installments").value, 10) || 1);
+      const bank = document.getElementById("exp-bank").value;
+      const pDate = document.getElementById("exp-date").value || todayISO();
+      const customDue = document.getElementById("exp-due-date").value;
+
+      document.getElementById("boleto-due-field").style.display = bank === "Boleto" ? "flex" : "none";
+
+      const perParc = total / n;
+      const firstDue = computeDueDate(bank, pDate, 0, customDue);
+      const lastDue = computeDueDate(bank, pDate, n - 1, customDue);
+
+      document.getElementById("installment-preview").innerHTML = `
+        <span>Valor por parcela: <strong>${formatBRL(perParc)}</strong> (${n}x)</span>
+        <span>1.º venc.: <strong>${formatDatePt(firstDue)}</strong>${n > 1 ? ` • Último: <strong>${formatDatePt(lastDue)}</strong>` : ""}</span>
+      `;
+    }
+
+    function updateSimulationResult() {
+      const resEl = document.getElementById("sim-result");
+      if (!resEl) return;
+
+      const rawAdiant = document.getElementById("sim-adiant").value;
+      const rawSal = document.getElementById("sim-salario").value;
+      const adiant = rawAdiant === "" ? 0 : Math.max(0, parseFloat(rawAdiant) || 0);
+      const sal = rawSal === "" ? 0 : Math.max(0, parseFloat(rawSal) || 0);
+      const modo = document.getElementById("sim-valor-modo").value;
+      const adiantarExtra = Math.max(0, parseFloat(document.getElementById("sim-adiantar-extra").value) || 0);
+
+      if ((rawAdiant === "" || adiant === 0) && (rawSal === "" || sal === 0)) {
+        resEl.className = "sim-result-box sim-error";
+        resEl.innerHTML = `<span>Preencha pelo menos Adiantamento ou Salário (não pode deixar os dois vazios).</span>`;
+        return;
+      }
+
+      const rendaTotal = adiant + sal;
+      const allItems = state.items || [];
+      const bankFilteredAll = allItems.filter((it) => state.selectedBanks.includes(it.bank));
+
+      // Valor mensal = peso do mês selecionado (state.selectedMonth)
+      const mensalBase = bankFilteredAll
+        .filter((it) => it.monthKey === state.selectedMonth)
+        .reduce((a, b) => a + b.amount, 0);
+
+      // Valor total = soma de todas as compras / parcelas registradas nos bancos selecionados
+      const totalBase = bankFilteredAll.reduce((a, b) => a + b.amount, 0);
+
+      const baseGastos = modo === "total" ? totalBase : mensalBase;
+      const totalComAdiantamento = baseGastos + adiantarExtra;
+      const sobra = rendaTotal - totalComAdiantamento;
+
+      resEl.className = "sim-result-box";
+      resEl.innerHTML = `
+        <div>Renda considerada: <strong>${formatBRL(rendaTotal)}</strong> (${formatBRL(adiant)} + ${formatBRL(sal)})</div>
+        <div>Base de gastos (${modo === "total" ? "Total geral" : `Mensal — ${formatMonthPt(state.selectedMonth)}`}): <strong>${formatBRL(baseGastos)}</strong></div>
+        <div>Adiantamento simulado: <strong>${formatBRL(adiantarExtra)}</strong></div>
+        <div>Total comprometido na simulação: <strong>${formatBRL(totalComAdiantamento)}</strong></div>
+        <div style="margin-top:4px;font-size:0.96rem;color:${sobra >= 0 ? "var(--accent-2)" : "var(--danger)"};">
+          <strong>${sobra >= 0 ? "Sobra estimada:" : "Faltará:"} ${formatBRL(Math.abs(sobra))}</strong>
+        </div>
+      `;
+    }
+
+    function renderInvestimentos() {
+      const totalSaldo = state.buckets.reduce((a, b) => a + Number(b.balance || 0), 0);
+      const totalAporte = state.buckets.reduce((a, b) => a + Number(b.monthlyPlan || 0), 0);
+      const cdiAnnual = parseFloat(state.cdiRate) || 10.65;
+      const monthlyRate = Math.pow(1 + cdiAnnual / 100, 1 / 12) - 1;
+
+      document.getElementById("inv-total-saldo").textContent = formatBRL(totalSaldo);
+      document.getElementById("inv-aporte-mensal").textContent = formatBRL(totalAporte);
+      document.getElementById("inv-cdi-label").textContent = `${cdiAnnual.toFixed(2)}% a.a.`;
+      document.getElementById("cdi-rate-input").value = cdiAnnual;
+
+      const grid = document.getElementById("buckets-grid");
+      grid.innerHTML = "";
+
+      for (const b of state.buckets) {
+        const pct = b.target > 0 ? Math.min(100, (b.balance / b.target) * 100) : 0;
+        const proj12m = b.balance * Math.pow(1 + monthlyRate, 12) +
+          b.monthlyPlan * ((Math.pow(1 + monthlyRate, 12) - 1) / (monthlyRate || 1));
+
+        const card = document.createElement("div");
+        card.className = "bucket-card";
+        card.innerHTML = `
+          <div class="bucket-head">
+            <span class="bucket-name">${escapeHtml(b.name)}</span>
+            <span class="bucket-tag">${escapeHtml(b.horizon)}</span>
+          </div>
+          <div class="bucket-bal">${formatBRL(b.balance)}</div>
+          <div class="bucket-sub">Aporte planejado: <strong>${formatBRL(b.monthlyPlan)}</strong>/mês • Meta: ${formatBRL(b.target)}</div>
+          <div class="bucket-sub">Est. 12m (100% CDI): <strong>${formatBRL(proj12m)}</strong></div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${pct.toFixed(1)}%"></div>
+          </div>
+          <div class="bucket-actions">
+            <button class="btn-deposit" type="button">+ Depositar ${formatBRL(b.monthlyPlan)}</button>
+            <button class="btn-edit-sm" type="button">Ajustar</button>
+          </div>
+        `;
+
+        card.querySelector(".btn-deposit").addEventListener("click", () => {
+          const val = Number(b.monthlyPlan) || 0;
+          b.balance = Number(b.balance || 0) + val;
+          state.deposits.unshift({
+            id: `dep-${Date.now()}`,
+            bucketName: b.name,
+            amount: val,
+            date: todayISO()
+          });
+          saveState();
+          renderInvestimentos();
+        });
+
+        card.querySelector(".btn-edit-sm").addEventListener("click", () => {
+          const novoAporte = prompt(`Aporte mensal para ${b.name} (R$):`, b.monthlyPlan);
+          if (novoAporte !== null && !isNaN(parseFloat(novoAporte))) {
+            b.monthlyPlan = Math.max(0, parseFloat(novoAporte));
+          }
+          const novaMeta = prompt(`Meta alvo para ${b.name} (R$):`, b.target);
+          if (novaMeta !== null && !isNaN(parseFloat(novaMeta))) {
+            b.target = Math.max(1, parseFloat(novaMeta));
+          }
+          saveState();
+          renderInvestimentos();
+        });
+
+        grid.appendChild(card);
+      }
+
+      const histEl = document.getElementById("deposits-history");
+      if (!state.deposits.length) {
+        histEl.innerHTML = `<div class="empty-state">Nenhum aporte registrado ainda. Toque em "+ Depositar" em uma caixinha.</div>`;
+      } else {
+        histEl.innerHTML = "";
+        for (const d of state.deposits.slice(0, 20)) {
+          const row = document.createElement("div");
+          row.className = "tx-row";
+          row.innerHTML = `
+            <div class="tx-main">
+              <span class="tx-title">${escapeHtml(d.bucketName)}</span>
+              <span class="tx-meta">Aporte em ${formatDatePt(d.date)}</span>
+            </div>
+            <span class="tx-amount" style="color:var(--accent-2);">+${formatBRL(d.amount)}</span>
+          `;
+          histEl.appendChild(row);
+        }
+      }
+    }
+
+    document.getElementById("nav-gastos").addEventListener("click", () => switchTab("gastos"));
+    document.getElementById("nav-investimentos").addEventListener("click", () => switchTab("investimentos"));
+
+    document.getElementById("btn-open-form").addEventListener("click", () => {
+      state.formOpen = true;
+      saveState();
+      renderGastos();
+      document.getElementById("exp-desc").focus();
+    });
+
+    document.getElementById("btn-close-form").addEventListener("click", () => {
+      state.formOpen = false;
+      saveState();
+      renderGastos();
+    });
+
+    document.getElementById("btn-open-sim").addEventListener("click", () => {
+      document.getElementById("sim-adiant").value = state.simAdiantamento ?? 1800;
+      document.getElementById("sim-salario").value = state.simSalario ?? 2200;
+      document.getElementById("sim-valor-modo").value = state.simValorModo || "mensal";
+      document.getElementById("sim-adiantar-extra").value = state.simAdiantarExtra ?? 0;
+      updateSimulationResult();
+      document.getElementById("sim-modal").classList.add("open");
+    });
+
+    document.getElementById("btn-close-sim").addEventListener("click", () => {
+      document.getElementById("sim-modal").classList.remove("open");
+    });
+
+    document.getElementById("sim-modal").addEventListener("click", (e) => {
+      if (e.target.id === "sim-modal") {
+        document.getElementById("sim-modal").classList.remove("open");
+      }
+    });
+
+    ["sim-adiant", "sim-salario", "sim-valor-modo", "sim-adiantar-extra"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", () => {
+        state.simAdiantamento = document.getElementById("sim-adiant").value === "" ? "" : (parseFloat(document.getElementById("sim-adiant").value) || 0);
+        state.simSalario = document.getElementById("sim-salario").value === "" ? "" : (parseFloat(document.getElementById("sim-salario").value) || 0);
+        state.simValorModo = document.getElementById("sim-valor-modo").value;
+        state.simAdiantarExtra = parseFloat(document.getElementById("sim-adiantar-extra").value) || 0;
+        saveState();
+        updateSimulationResult();
+      });
+      document.getElementById(id).addEventListener("change", updateSimulationResult);
+    });
+
+    document.getElementById("btn-go-extract").addEventListener("click", () => {
+      document.getElementById("extract-card").scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("mode-geral").addEventListener("click", () => {
+      state.viewMode = "geral";
+      saveState();
+      renderGastos();
+    });
+
+    document.getElementById("mode-mensal").addEventListener("click", () => {
+      state.viewMode = "mensal";
+      saveState();
+      renderGastos();
+    });
+
+    document.getElementById("prev-month").addEventListener("click", () => {
+      state.selectedMonth = addMonthsKey(state.selectedMonth, -1);
+      saveState();
+      renderGastos();
+    });
+
+    document.getElementById("next-month").addEventListener("click", () => {
+      state.selectedMonth = addMonthsKey(state.selectedMonth, 1);
+      saveState();
+      renderGastos();
+    });
+
+    ["exp-amount", "exp-installments", "exp-bank", "exp-date", "exp-due-date"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", updateInstallmentPreview);
+      document.getElementById(id).addEventListener("change", updateInstallmentPreview);
+    });
+
+    document.getElementById("expense-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const desc = document.getElementById("exp-desc").value.trim();
+      const comment = document.getElementById("exp-comment").value.trim();
+      const expenseType = document.getElementById("exp-type").value;
+      const method = document.getElementById("exp-method").value;
+      const bank = document.getElementById("exp-bank").value;
+      const totalAmount = parseFloat(document.getElementById("exp-amount").value);
+      const installments = Math.max(1, parseInt(document.getElementById("exp-installments").value, 10) || 1);
+      const purchaseDate = document.getElementById("exp-date").value || todayISO();
+      const customDueDate = document.getElementById("exp-due-date").value || null;
+
+      if (!desc || isNaN(totalAmount) || totalAmount <= 0) return;
+
+      const created = createLaunchItems({
+        desc,
+        comment,
+        expenseType,
+        method,
+        bank,
+        totalAmount,
+        installments,
+        purchaseDate,
+        customDueDate
+      });
+
+      state.items.push(...created);
+      state.selectedMonth = created[0].monthKey;
+      state.formOpen = false;
+
+      saveState();
+      document.getElementById("exp-desc").value = "";
+      document.getElementById("exp-comment").value = "";
+      document.getElementById("exp-amount").value = "";
+      document.getElementById("exp-installments").value = "1";
+      renderGastos();
+    });
+
+    document.getElementById("cdi-rate-input").addEventListener("change", (e) => {
+      const val = parseFloat(e.target.value);
+      if (!isNaN(val) && val > 0) {
+        state.cdiRate = val;
+        saveState();
+        renderInvestimentos();
+      }
+    });
+
+    document.getElementById("btn-export").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `meu-bolso-backup-${todayISO()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("btn-import").addEventListener("click", () => {
+      document.getElementById("import-file").click();
+    });
+
+    document.getElementById("import-file").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(reader.result);
+          state = { ...getDefaultState(), ...imported };
+          saveState();
+          switchTab(state.activeTab || "gastos");
+        } catch {
+          alert("Arquivo de backup inválido.");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    document.getElementById("exp-date").value = todayISO();
+    document.getElementById("exp-due-date").value = todayISO();
+    switchTab(state.activeTab || "gastos");
+  </script>
+</body>
+</html>
